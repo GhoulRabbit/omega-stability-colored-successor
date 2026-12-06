@@ -1,0 +1,154 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Lang}{\mathcal L}
+\newcommand{\MR}{\operatorname{MR}}
+\newcommand{\orb}{\operatorname{orb}}
+\hypersetup{pdftitle={A word-complexity threshold for omega-stability in colored successor structures},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries A word-complexity threshold for ω-stability in colored successor structures\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+6 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+A binary coloring of a free permutation gives each element a two-sided sequence of colors. We study the complete theory in which the permitted finite words occur with infinite multiplicity. Given its decidable word language, the join of the finite Turing jumps decides \(\omega\)-stability whenever the number \(p(n)\) of length-\(n\) words has finite lower linear slope. In contrast, for every computable nondecreasing unbounded \(h\), recognition is \(\Pi^1_1\)-complete on a uniform family with \(p(n)=O(nh(n))\). The hard family consists of colorings of one fixed computable permutation, with uniformly decidable prime models and uniformly computable elementary embeddings into computable models. The proof on the linear side bounds the Cantor--Bendixson height by the number of aperiodic orbits. We also compute the Morley rank and degree of unary formulas from the derivatives of the color space.
+
+\section{Finite observations and complete types}
+
+Consider a point on a doubly infinite string of black and white sites. A finite observation records a word around the point. Few observations may be possible at each length even when the theory admits continuum many complete descriptions of a single variable. How slowly can the number of observations grow while distinguishing countably many descriptions from uncountably many remains as hard as recognizing well-founded computable trees?
+
+Let \(X\) be a nonempty binary \emph{subshift}, a closed, shift-invariant subset of \(\{0,1\}^{\Z}\), with its product topology. Write \(\Lang(X)\) for the words appearing in its points and \(p_X(n)=|\Lang(X)\cap\{0,1\}^n|\). The shift is \((\sigma y)(i)=y(i+1)\). Our signature consists of a permutation \(S\) and a unary predicate \(P\). We name the definable inverse \(S^{-1}\) when discussing quantifier elimination. The theory \(T_X\) says that \(S\) has no finite orbits, that words outside \(\Lang(X)\) never occur, and that every word in \(\Lang(X)\) occurs at arbitrarily many distinct sites. A word of length \(n\) at \(a\) records the truth values of \(P(S^i a)\), \(0\le i<n\). The input throughout is a decision procedure for \(\Lang(X)\). Equivalently one may supply a decision procedure for \(T_X\), since word occurrence is a sentence and Proposition~\ref{prop:types} proves the converse.
+
+A countable theory is \(\omega\)-stable when over each countable parameter set there are only countably many complete one-types. A one-type specifies the truth of every formula in one free variable and can be realized in an elementary extension. Write \(0^{(j)}\) for the \(j\)-th Turing jump and \(0^{(\omega)}=\bigoplus_{j<\omega}0^{(j)}\) for their effective join. A \(\Pi^1_1\)-complete index set has the many-one complexity of well-foundedness of computable trees on \(\N\). In particular, no hyperarithmetic oracle decides it.
+
+\begin{theorem}\label{th:main}
+The following bounds hold for the recognition of \(\omega\)-stability of \(T_X\).
+
+\textup{(i)} If \(\liminf_n p_X(n)/n<\infty\), a \(0^{(\omega)}\)-oracle decides whether \(T_X\) is \(\omega\)-stable. If an integer \(b\ge1\) is given with \(p_X(n)\le bn\) for infinitely many \(n\), then \(0^{(6b+2)}\) suffices.
+
+\textup{(ii)} Fix any computable nondecreasing unbounded \(h:\N_{\ge1}\to\N_{\ge1}\). There is a uniformly computable sequence of binary word languages with \(p_X(n)=O(nh(n))\), with a constant independent of the index, for which the set of indices of \(\omega\)-stable theories is \(\Pi^1_1\)-complete. For every member \(p_X(n)/n\to\infty\).
+
+\textup{(iii)} Each theory in this sequence has a uniformly decidable prime presentation on the same permutation \(S(j,k)=(j,k+1)\) of \(\N\times\Z\). An elementary embedding of this presentation into any computable model of the corresponding theory is uniformly computable from its atomic diagram. All nonalgebraic one-types have \(U\)-rank one.
+\end{theorem}
+
+The unrestricted \(\Pi^1_1\)-completeness of \(\omega\)-stability is recorded by Andrews \cite[slide 27]{andrews}. Peretyat'kin's finite-signature construction connects \(\omega\)-stability with superatomicity of a tree and controls the existence and computability of prime models \cite[Theorem 4.3]{peretyatkin}. That theorem takes a rich signature, as defined there. The reduct \(\{S,P\}\) here has one unary function and one unary predicate, and the interpretation of \(S\) in the prime presentations is fixed. Laskowski's work explains weak minimality in the broader setting of mutually algebraic structures \cite{laskowski}. In symbolic dynamics, Cenzer, Dashti, Toska and Wyman study the effective content of Cantor--Bendixson ranks \cite{cenzer}. Pavlov and Vanier bound the number of nonrecurrent orbits at linear complexity and use sparse encodings to realize Turing spectra at slow superlinear growth \cite[Lemma 3.3 and Theorem 4.7]{pv}. We use their orbit bound on the upper side. On the lower side, a decidable set of marked centers remembers an entire compact space, while its isolated centers give effective prime embeddings. These two facts let us compare recognition of \(\omega\)-stability on opposite sides of the same word-growth bound.
+
+\section{Unary definable sets and their ranks}
+
+\begin{proposition}\label{prop:types}
+\(T_X\) is complete and eliminates quantifiers in the inverse-expanded language, effectively relative to \(\Lang(X)\). For every parameter set \(A\), the space of one-types, as a set, is the disjoint union of the named elements of \(\orb(A)=\{S^i a:a\in A,\ i\in\Z\}\) and one nonalgebraic type for each \(y\in X\). Consequently \(T_X\) is \(\omega\)-stable exactly when \(X\) is countable.
+\end{proposition}
+\begin{proof}
+For consistency, take countably many copies of the integer orbit colored by each member of a countable dense subset of \(X\). Every allowed word occurs infinitely often. To eliminate \(\exists z\), put the quantifier-free matrix in disjunctive normal form. In a conjunction, an equality between an iterate of \(z\) and an iterate of another variable determines \(z\) and permits substitution. Equalities between two iterates of \(z\) are decided by freeness. Without a determining equality, the constraints on \(z\) consist of a finite partial color word and finitely many excluded sites. Test the word by filling in its gaps in a finite interval and consulting \(\Lang(X)\). Every permitted word has infinitely many witnesses and hence survives all the exclusions. The other literals are conditions on the remaining variables. This eliminates one quantifier and decides sentences by induction.
+
+A type naming no element of \(\orb(A)\) now specifies precisely its colors at all integer offsets. Every such \(y\in X\) is consistent with all orbit exclusions, by the same finite-witness argument and compactness. Distinct sequences differ at a named offset. Conversely, the color sequence of a realization lies in \(X\) by closedness. In particular \(\operatorname{acl}(A)=\orb(A)\), since each site there is definable and a finite formula outside it has infinitely many realizations.
+\end{proof}
+
+The type count gives stability in every infinite cardinal at least \(2^{\aleph_0}\). To see the rank-one assertion directly, fix a nonalgebraic type of color \(y\). Over any larger parameter set it has a unique nonalgebraic extension, given by avoiding the new named sites. Over all monster-model parameters the resulting global type is invariant under every automorphism fixing the base: its color is parameter-free and all named sites are excluded. No formula in it divides over the base, since all copies along a base-indiscernible sequence belong to the same consistent type. Completeness of the global type also excludes forking, a finite disjunction of dividing formulas. Thus every forking extension is algebraic. Nonalgebraicity gives \(U\)-rank at least one, so the rank is exactly one.
+
+There is a separate rank that measures the splitting visible in the colors. For clopen \(V\subseteq X\) write \(D_V\) for the sites whose color sequences lie in \(V\). A clopen set is a finite union of cylinders and gives a parameter-free formula. In a sufficiently saturated model, every unary definable set differs from a unique \(D_V\) by a finite set, by quantifier elimination and infinite realization of each nonempty clopen. For a compact space \(K\), let \(K^{(0)}=K\), let \(K^{(\alpha+1)}\) be the nonisolated points of \(K^{(\alpha)}\), and intersect at limit ordinals.
+
+\begin{proposition}\label{prop:rank}
+If \(D\) differs from \(D_V\) by a finite set, then
+\[
+ \MR(D)\ge 1+\alpha
+ \quad\Longleftrightarrow\quad
+ V\cap X^{(\alpha)}\ne\varnothing .
+\]
+If \(\alpha\) is the last derivative meeting \(V\), the Morley degree of \(D\) at rank \(1+\alpha\) is \(|V\cap X^{(\alpha)}|\). The addition displayed here is ordinal addition in the indicated order.
+\end{proposition}
+\begin{proof}
+At \(\alpha=0\) the assertion is infinitude. At a successor, Morley rank asks for infinitely many disjoint definable subsets of the preceding rank. Their clopen representatives lie in \(V\) and are pairwise disjoint: any nonempty clopen intrusion or intersection would contain infinitely many sites. Conversely disjoint clopens give disjoint witnesses upon intersecting their realizations with \(D\). Within \(V\), infinitely many disjoint clopens meet \(X^{(\alpha)}\) exactly when \(V\cap X^{(\alpha)}\) is infinite. Indeed, from an accumulation point of this compact set one can take a sequence of distinct points converging to it and successively separate a subsequence by disjoint clopen neighborhoods. Infinitude of this compact set is equivalent to \(V\cap X^{(\alpha+1)}\ne\varnothing\). At a limit use the finite intersection property of the nested compact intersections and continuity of \(1+\alpha\) in its right argument. At the last derivative the intersection is finite. Disjoint clopens separating its points give the lower degree bound, while each disjoint top-rank witness uses one of these points. This gives the upper bound as well.
+\end{proof}
+
+For example, take all binary sequences having at most one \(1\). There are \(n+1\) words of length \(n\). The first derivative is the all-zero point, and the second is empty. Thus \(x=x\) has Morley rank two and degree one, while each nonalgebraic one-type has \(U\)-rank one.
+
+\section{The linear bound}
+
+\begin{lemma}\label{lem:finite}
+Suppose \(X\) is a countable subshift and \(p_X(n)\le bn\) for infinitely many \(n\), with \(b\) a positive integer. If \(m\) is the number of aperiodic shift orbits, then \(m\le b\), \(X'\) has at most \(3m\) shift orbits, and \(X^{(3m+1)}=\varnothing\).
+\end{lemma}
+\begin{proof}
+A point is recurrent if each of its finite words occurs infinitely often. An aperiodic recurrent point has a perfect orbit closure: each cylinder meeting this closure contains infinitely many distinct translates of the point. A nonempty perfect compact metric space has uncountably many points. Thus all aperiodic points of \(X\) are nonrecurrent. The orbit bound of Pavlov and Vanier \cite[Lemma 3.3]{pv} applies with their weak-linear index \(t=b+1\), since \(p_X(n)-(b+1)n\le -n\) along an unbounded sequence. There are fewer than \(b+1\) nonrecurrent orbits.
+
+Consider a nonisolated periodic point \(x\) of period \(q\). Choose points \(x_i\ne x\) agreeing with \(x\) on \([-i,i]\). Pass to a subsequence with a disagreement always on the same side, say the right, and translate each point to its first disagreement \(r_i>i\) on that side. Pass to a subsequence with \(r_i\bmod q\) fixed and with the translates convergent. Their limit agrees with a fixed translate of \(x\) throughout the negative half-line and differs at zero. It is aperiodic, since two periodic points that agree on a half-line agree everywhere. A left-side disagreement gives the opposite half-line. Each aperiodic orbit has at most one eventual periodic orbit on each side. Thus at most \(2m\) periodic orbits meet \(X'\). Together with the at most \(m\) aperiodic orbits this proves the orbit bound for \(X'\).
+
+Any nonempty countable compact metric space contains an isolated point. Derivatives of a subshift are shift-invariant, so at every nonempty stage at least one entire orbit disappears. After the first derivative at most \(3m\) stages remain.
+\end{proof}
+
+Here is the effective upper bound. For a cylinder \(C\) on a finite centered window put \(H_j(C)\) for \(C\cap X^{(j)}\ne\varnothing\), allowing the empty specification for the whole space. \(H_0\) is decidable. The next test \(H_{j+1}(C)\) says that for every integer \(r\ge1\) there is a larger centered window admitting \(r\) distinct extensions of \(C\) with \(H_j\) true. This is equivalent to the compact set \(C\cap X^{(j)}\) being infinite. Two quantifiers over integers suffice relative to \(H_j\), since each window has finitely many extensions. Induction gives a \(0^{(2j)}\) test uniformly in \(j\). By Lemma~\ref{lem:finite} and the perfect-set theorem for compact metric spaces, \(X\) is countable exactly when \(H_{3b+1}(X)\) fails, using \(X\) here for the unrestricted cylinder. When \(b\) is unknown, \(0''\) finds an integer satisfying \(\forall k\,\exists n\ge k\,[p_X(n)\le bn]\): word counts are computable and the lower-slope promise guarantees success. The join \(0^{(\omega)}\) then supplies the required finite jump. This proves Theorem~\ref{th:main}(i). The finite-jump exponent is an upper bound.
+
+The first derivative in Lemma~\ref{lem:finite} matters. Take the closure of the periodic words with one \(1\) every \(2^j\) sites, \(j\ge1\), including their translates. Periods at least \(n\) give at most \(n+1\) words of length \(n\). The smaller periods contribute at most \(\sum_{2^j<n}2^j<2n\). There are infinitely many periodic orbits, each isolated by two consecutive occurrences of \(1\) at its prescribed gap. As the periods tend to infinity the additional points are precisely the configurations with a single \(1\) and the all-zero point. These form the first derivative. The second consists of the all-zero point, and the third is empty. The example has one aperiodic orbit and the formula \(x=x\) has Morley rank three.
+
+\section{Coding a tree into one color}
+
+Let \(R\subseteq\N^{<\omega}\) be a computable prefix-closed tree containing the empty string. We first build a nonempty compact space \(K_R\subseteq\{0,1,!\}^{\N}\) whose extendable prefixes are decidable. Read binary symbols in blocks \(0^n1c\), with a freely chosen bit \(c\). On reading the \(1\) ending the zero run, append \(n\) to the current node and require that the new node belongs to \(R\). Read \(c\) as data, then start a fresh run. A finite binary string is legal if all node tests it has triggered pass. It may end in a zero run or just before a data bit. A legal prefix \(u\) may be terminated immediately as \(u!0^\omega\). All infinite binary strings whose finite prefixes are legal are also in \(K_R\). These rules decide extendability, including after a terminator, and define a closed set. The terminated points are isolated and dense.
+
+If \(R\) is well founded, a nonterminated member completes only finitely many blocks and is eventually zero. Hence \(K_R\) is countable. If \(R\) has a branch \((n_i)_{i\ge0}\), following it while varying the data bits gives an embedded Cantor space. Even in the root-only tree, the strings \(0^j!0^\omega\) supply infinitely many different isolated points. For the tree consisting of all finite sequences of zeros, the single branch alone supplies continuum many points.
+
+Fix \(h\) from Theorem~\ref{th:main}. Choose computably integers \(d_0\ge3\), \(d_{j+1}\ge2d_j\) so that
+\[
+ h(\lfloor d_j/3\rfloor)\ge 3^{j+1}.
+\]
+Use the temporary alphabet \(\{\cdot,\#,a,b,c\}\). For \(z\in K_R\) put a marker \(\#\) at coordinate zero in a two-sided configuration \(v_z\). At \(d_{4i}\) place \(a,b,c\) according as \(z_i=0,1,!\). Put \(a,b,c\), respectively, at \(d_{4i+1},d_{4i+2},d_{4i+3}\), independently of \(z\). Fill all other sites with dots. Let \(Y_R\) be the closure of the translates of all \(v_z\).
+
+\begin{lemma}\label{lem:sparse}
+The cylinder with marker at zero is homeomorphic to \(K_R\). Apart from translates of \(v_z\), \(Y_R\) contains only the all-dot point and translates of the three single-letter points. Its language is decidable uniformly from \(R,h\), and \(p_{Y_R}(n)=O(nh(n))\) uniformly in \(R\).
+\end{lemma}
+\begin{proof}
+For bounded translating offsets, pass to a constant offset and a convergent subsequence of \(z\)'s. For offsets escaping to infinity, every fixed window eventually sees at most one occupied site, because the gaps between successive \(d_j\) tend to infinity. Conversely, each singleton is approached by centering at far-out prescribed copies of its letter. Arbitrarily large blank gaps give the all-dot point. The marker recovers the origin, and the symbols at \(d_{4i}\) recover \(z_i\), yielding the claimed homeomorphism and the complete list of limits.
+
+For a length-\(n\) word with one marker the origin is determined, and multiple markers are impossible. With no marker, all words with at most one nondot letter occur. For two or more occupied sites, the rightmost site in an anchored representative lies at most \(2n\) from the origin. Indeed its preceding occupied site is at most half as far and lies in the same window. Thus it suffices to test integer window starts between \(-n\) and \(2n\). For each proposed location, test all fixed symbols and fill in the finitely many data coordinates up to the last one queried. There are finitely many possible prefixes of that length, and extendability in \(K_R\) is decidable. This also handles a fixed origin in a word containing the marker.
+
+There are at most \(1+4n\) words with at most one occupied site. For each of the \(3n+1\) possible starts covering two or more, the relevant \(d_j\)'s are at most \(3n\). If \(k\) of them lie in this range then \(3^k\le h(n)\), by the spacing rule (also for \(k=0\)). Thus the number of words is at most \(1+4n+(3n+1)h(n)\).
+\end{proof}
+
+To obtain a single binary predicate, assign the five letters distinct triples \(u_0u_1u_2\) from \(000,001,010,011,100\), in the order listed. Replace a letter by the length-nine block
+\[
+             110\,u_0\,0\,u_1\,0\,u_2\,0 .
+\]
+Let \(X_R\) consist of the nine phases of the resulting coded configurations. Consecutive ones occur exactly at block starts, including across block boundaries. Each phase is a clopen copy of \(Y_R\). A finite binary word can be checked by trying all phases, filling the two partial end blocks, decoding, and using Lemma~\ref{lem:sparse}. A window meets at most \(\lceil n/9\rceil+1\) blocks, so \(p_{X_R}(n)\le9p_{Y_R}(\lceil n/9\rceil+1)\). The constant in the \(O(nh(n))\) bound is uniform. The formula \(M(x)\) asserting the binary block for \(\#\) at \(x\) cuts out one clopen copy of \(K_R\). In particular Proposition~\ref{prop:rank} computes the Morley rank of this fixed formula from the derivatives of \(K_R\).
+
+The limit \(p_{X_R}(n)/n\to\infty\) can also be seen directly. Choose \(r\) different terminated centers. Take \(L\ge9\) so that their centered length-\((2L+1)\) words distinguish them and contain the marker block. In length \(n>2L\), put the center in each of the \(n-2L\) positions with room for those windows. The marker block appears only at its designated position anywhere on the orbit. Words obtained at different positions are therefore distinct, and at the same position the radius-\(L\) windows distinguish the \(r\) choices. This gives \(r(n-2L)\) words for each fixed \(r\).
+
+\section{Effective prime embeddings and completeness}
+
+Enumerate the finite legal binary strings \(u_j\) with each occurring infinitely often. This enumeration is computable uniformly in the input tree: enumerate all pairs of a finite binary string and a natural number, replacing illegal strings by the empty string. On column \(\{j\}\times\Z\) use the binary code of \(v_{u_j!0^\omega}\), with the marker block starting at zero. This gives a computable coloring of the fixed permutation. The translated terminated points are dense in \(X_R\), by density in \(K_R\) and the closure construction. Every allowed word therefore occurs in infinitely many columns and every forbidden word is absent. Proposition~\ref{prop:types} makes the elementary diagram of this presentation decidable uniformly.
+
+For each legal \(u\), there is a computable quantifier-free formula \(\theta_u(x)\) requiring the marker at \(x\) and the data blocks for \(u!\) at the indicated positive offsets. These offsets in the binary structure are \(9d_{4i}\). It follows from the description of \(K_R\) that \(\theta_u\) determines the entire two-sided color sequence of \(x\). Moreover, in any model of \(T_{X_R}\) a permutation orbit contains at most one marker start: any two would witness a forbidden finite word.
+
+In any target model, choose successively distinct \(a_j\models\theta_{u_j}\). Each such finite test has infinitely many witnesses, and distinct marker starts have disjoint orbits. Thus \((j,k)\mapsto S^k a_j\) preserves and reflects colors and term equalities. Quantifier elimination makes it elementary, proving primeness. In a computable target, search for each \(a_j\) using the finite test and the preceding names. The inverse of a computable permutation is computable by search as well. This proves Theorem~\ref{th:main}(iii).
+
+Finally \(X_R\) is countable exactly when \(K_R\) is countable, by Lemma~\ref{lem:sparse} and the finite phase coding. Proposition~\ref{prop:types} converts this into
+\[
+       R\text{ is well founded}\quad\Longleftrightarrow\quad
+       T_{X_R}\text{ is }\omega\text{-stable}.
+\]
+The tree normal form supplies a uniformly computable sequence with \(\Pi^1_1\)-complete well-founded indices \cite[Theorem 6.3.3]{vanoosten}. Adjoining the empty root preserves ill-foundedness. For the upper bound, a compact color space is uncountable exactly when its extendable windows contain a binary tree of nested cylinders with incompatible children and diameters tending to zero. Split inside the perfect kernel in one direction, and apply compactness along each branch in the other. Existence of such a tree is \(\Sigma^1_1\) relative to the language, completing the proof.
+
+\section*{Acknowledgment}
+Zirun Nie requested a new problem in model theory and a comparison with prior results. \mbox{Astra}, the GPT-6-family assistant in OpenAI Codex, formulated the question, proved the bounds, checked the relevant literature, tested the coding, and wrote the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{andrews} U. Andrews, \href{https://conferences.leeds.ac.uk/lc2016/wp-content/uploads/sites/4/2017/01/s-Andrews-2.pdf}{Computable Model Theory, Part 2}, Logic Colloquium, Leeds, 2016, slide 27.
+\bibitem{cenzer} D. Cenzer, A. Dashti, F. Toska and S. Wyman, \href{https://doi.org/10.1007/s00224-011-9358-z}{Computability of countable subshifts in one dimension}, \emph{Theory Comput. Syst.} 51 (2012), 352--371.
+\bibitem{laskowski} M. C. Laskowski, \href{https://doi.org/10.2178/jsl.7801120}{Mutually algebraic structures and expansions by predicates}, \emph{J. Symbolic Logic} 78 (2013), 185--194.
+\bibitem{pv} R. Pavlov and P. Vanier, \href{https://doi.org/10.3934/dcds.2020334}{The relationship between word complexity and computational complexity in subshifts}, \emph{Discrete Contin. Dyn. Syst.} 41 (2021), 1627--1648.
+\bibitem{peretyatkin} M. G. Peretyat'kin, \href{https://doi.org/10.33048/semi.2024.21.021}{The Tarski--Lindenbaum algebra of the class of prime models with infinite algorithmic dimensions having omega-stable theories}, \emph{Sib. Electron. Math. Rep.} 21 (2024), 277--292.
+\bibitem{vanoosten} J. van Oosten, \href{https://webspace.science.uu.nl/~ooste110/syllabi/compthmoeder.pdf}{\emph{Basic Computability Theory}}, Utrecht University, revised 2013, Theorem 6.3.3.
+\end{thebibliography}
+\end{document}

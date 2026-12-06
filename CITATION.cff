@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: Please cite this research preprint.
+type: generic
+title: "A word-complexity threshold for omega-stability in colored successor structures"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+version: "1.0"
+date-released: 2026-12-06
+url: "https://ghoulrabbit.github.io/omega-stability-colored-successor/"
+repository-code: "https://github.com/GhoulRabbit/omega-stability-colored-successor"

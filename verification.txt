@@ -1,0 +1,7 @@
+Two-block synchronization checks: 25
+root: 9841 tree prefixes; 2383 sparse words; 16382 binary-word decisions; 788 colors under matched prime embeddings.
+zero branch: 9841 tree prefixes; 2725 sparse words; 16382 binary-word decisions; 2284 colors under matched prime embeddings.
+finite fork: 9841 tree prefixes; 2764 sparse words; 16382 binary-word decisions; 2490 colors under matched prime embeddings.
+decreasing: 9841 tree prefixes; 2764 sparse words; 16382 binary-word decisions; 2714 colors under matched prime embeddings.
+Periodic approximation example: 220 lengths.
+All finite checks passed.
