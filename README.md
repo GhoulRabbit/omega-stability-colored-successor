@@ -1,25 +1,25 @@
 # A word-complexity threshold for omega-stability in colored successor structures
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 6 December 2026 · Version 1.0
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2 · 2026-12-12 · [Version 1, 2026-12-06](https://github.com/GhoulRabbit/omega-stability-colored-successor/tree/1bc0ffc924a344aef888fc507a4be99bcb89e452)
 
-[Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/omega-stability-colored-successor/) · [TeX source](paper.tex)
+[Paper page](https://ghoulrabbit.github.io/omega-stability-colored-successor/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification.txt)
 
-## Can we decide whether a theory is omega-stable from the allowed finite words of a binary colored successor?
+## How many right special words suffice to make countability of a decidable subshift hard? When is a colored successor theory omega-stable?
 
-For the complete colored-successor theory with a decidable word language and infinitely many occurrences of each allowed word, a finite lower linear slope for word counts gives a decision procedure relative to the join of the finite Turing jumps. For every computable nondecreasing unbounded h, a uniformly decidable family with word counts O(n h(n)) already has a Π¹₁-complete omega-stability index set. The family has uniformly decidable prime models on one fixed permutation.
+Let X be a binary subshift with decidable language. Its complete free successor theory with all permitted words infinitely realized is ω-stable exactly when X is countable. Write d(n) = p(n+1) − p(n). For finite liminf d(n), or finite lower linear slope, the sharp uniform oracle is the second jump. Across uniformly decidable families the possible index sets are exactly Δ⁰₃, and under a common bound they are exactly the finite Boolean combinations of Π⁰₂ sets. For any computable nondecreasing unbounded h the problem becomes Π¹₁-complete on a family with d(n) tending to infinity but eventually bounded by h(n), with uniformly decidable prime presentations on one permutation. The bounded case uses two diagrams of right special words, built in opposite directions.
 
-This paper poses the word-growth restriction. Andrews records the unrestricted completeness result. Peretyat'kin relates omega-stability to tree superatomicity in rich signatures. The linear-side argument uses the nonrecurrent-orbit bound of Pavlov and Vanier, Lemma 3.3. [Andrews, Computable Model Theory, slide 27](https://conferences.leeds.ac.uk/lc2016/wp-content/uploads/sites/4/2017/01/s-Andrews-2.pdf#page=27) · [Peretyat'kin, Theorem 4.3](https://doi.org/10.33048/semi.2024.21.021) · [Pavlov and Vanier, Lemma 3.3 and Theorem 4.7](https://doi.org/10.3934/dcds.2020334).
+[Donoso, Durand, Maass and Petite, Theorem 5.5](https://arxiv.org/abs/2003.06328v2) · [Pavlov and Vanier, Lemma 3.3](https://doi.org/10.3934/dcds.2020334) · [Piterman, Theorem 3.10](https://arxiv.org/abs/0705.2205v2)
 
-## 怎样判断一个理论是否 ω-稳定？只知道允许的有限黑白图案，能判断元素的完整类型是否可数吗？
+## 如何从词复杂度判断一个二元子移位是否可数？带一个颜色的后继结构何时 ω 稳定？
 
-在每个允许词出现无穷多次的理论中，若某个固定常数 C 使得无穷多个长度 n 的图案数都至多为 Cn，则全部有限次图灵跳跃的有效直和足以判定 ω-稳定性。允许上界再乘一个任意缓慢增长的无界可计算因子，即可得到与判断可计算树是否有无穷分支同级的困难性。困难实例共享同一个底层置换。
+允许的每个词均出现无穷多次时，ω 稳定性等价于颜色空间可数。令 p(n) 为长度 n 的词数，d(n) 为其一阶差分。若 d(n) 或 p(n)/n 的下极限有限，第二次图灵跳跃就足够，且这个界最优。所有一致可判定族的指标集恰为 Δ⁰₃。若各成员的下极限有公共上界，恰好得到 Π⁰₂ 集的有限布尔组合。若 d(n) 趋于无穷，即便要求它最终低于任给的可计算非减无界正整数函数，判定问题也可达 Π¹₁ 完备。
 
-## Verification
+## Formal verification
 
-Python 3, standard library. Four test trees cover 39,364 prefixes, 10,636 sparse words, 65,528 binary decisions and 8,276 color checks under embeddings, along with 25 block-pair and 220 periodic-example checks. Run `python verify.py`. [Script](verify.py) · [Recorded output](verification.txt). Version 1.0 contains the mathematical proofs and finite checks. Lean formalization and external peer review are pending.
+Lean verifies the two-diagram countability theorem from the first-difference bound and a separate finite certificate from the lower linear bound. The automata and computability arguments, model theory, and constructions proving sharpness are in the paper.
 
-PDF SHA-256 `1acac6cdd243b6ac06adeeb24620219c73c9c7d5c6e9f7c710bd4d6fcd17e9e6`.
+Lean 4.19.0 rebuilt all 21 modules in an empty object directory. The verification record reports the axiom dependencies of 129 declarations. [Main file](lean/OrbitCriterion.lean) · [Scope and reproduction](lean/README.md)
 
 ## Citation
 
-Zirun Nie. A word-complexity threshold for omega-stability in colored successor structures. Preprint, version 1.0, 6 December 2026. https://ghoulrabbit.github.io/omega-stability-colored-successor/
+Zirun Nie. A word-complexity threshold for omega-stability in colored successor structures. Preprint, version 2, 2026-12-12. https://ghoulrabbit.github.io/omega-stability-colored-successor/ [Citation file](CITATION.cff) · [First version](https://github.com/GhoulRabbit/omega-stability-colored-successor/tree/1bc0ffc924a344aef888fc507a4be99bcb89e452).

@@ -22,10 +22,10 @@
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries A word-complexity threshold for ω-stability in colored successor structures\par}
 \vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-6 December 2026 \quad Version 1.0
+Version 2, 12 December 2026\quad (first posted 6 December 2026)
 \end{center}
 \noindent\textbf{Abstract.}
-A binary coloring of a free permutation gives each element a two-sided sequence of colors. We study the complete theory in which the permitted finite words occur with infinite multiplicity. Given its decidable word language, the join of the finite Turing jumps decides \(\omega\)-stability whenever the number \(p(n)\) of length-\(n\) words has finite lower linear slope. In contrast, for every computable nondecreasing unbounded \(h\), recognition is \(\Pi^1_1\)-complete on a uniform family with \(p(n)=O(nh(n))\). The hard family consists of colorings of one fixed computable permutation, with uniformly decidable prime models and uniformly computable elementary embeddings into computable models. The proof on the linear side bounds the Cantor--Bendixson height by the number of aperiodic orbits. We also compute the Morley rank and degree of unary formulas from the derivatives of the color space.
+When does a decidable set of finite color patterns determine an \(\omega\)-stable theory? For a free permutation with one unary color we give a threshold in terms of \(d(n)=p(n+1)-p(n)\), the first difference of the word complexity. If \(\liminf d(n)<\infty\), the second Turing jump decides stability in this sense, and the bound is sharp. The possible index sets in uniformly decidable families are exactly the \(\Delta^0_3\) sets. A common bound on the lower limit restricts them to the finite Boolean combinations of \(\Pi^0_2\) sets, all realized at linear complexity. The proof codes pasts and futures by paths in two diagrams of bounded width. In the opposite direction, let \(h\) be any computable nondecreasing unbounded function. Recognition is \(\Pi^1_1\)-complete on a family with \(d(n)\to\infty\) and \(d(n)\le h(n)\) eventually, even with uniformly decidable prime models on a fixed permutation. We also determine unary Morley ranks and degrees from the color space.
 
 \section{Finite observations and complete types}
 
@@ -33,19 +33,24 @@ Consider a point on a doubly infinite string of black and white sites. A finite 
 
 Let \(X\) be a nonempty binary \emph{subshift}, a closed, shift-invariant subset of \(\{0,1\}^{\Z}\), with its product topology. Write \(\Lang(X)\) for the words appearing in its points and \(p_X(n)=|\Lang(X)\cap\{0,1\}^n|\). The shift is \((\sigma y)(i)=y(i+1)\). Our signature consists of a permutation \(S\) and a unary predicate \(P\). We name the definable inverse \(S^{-1}\) when discussing quantifier elimination. The theory \(T_X\) says that \(S\) has no finite orbits, that words outside \(\Lang(X)\) never occur, and that every word in \(\Lang(X)\) occurs at arbitrarily many distinct sites. A word of length \(n\) at \(a\) records the truth values of \(P(S^i a)\), \(0\le i<n\). The input throughout is a decision procedure for \(\Lang(X)\). Equivalently one may supply a decision procedure for \(T_X\), since word occurrence is a sentence and Proposition~\ref{prop:types} proves the converse.
 
-A countable theory is \(\omega\)-stable when over each countable parameter set there are only countably many complete one-types. A one-type specifies the truth of every formula in one free variable and can be realized in an elementary extension. Write \(0^{(j)}\) for the \(j\)-th Turing jump and \(0^{(\omega)}=\bigoplus_{j<\omega}0^{(j)}\) for their effective join. A \(\Pi^1_1\)-complete index set has the many-one complexity of well-foundedness of computable trees on \(\N\). In particular, no hyperarithmetic oracle decides it.
+A countable theory is \(\omega\)-stable when over each countable parameter set there are only countably many complete one-types. A one-type specifies the truth of every formula in one free variable and can be realized in an elementary extension. Write \(0''\) for the second Turing jump. A \(\Pi^0_2\) predicate has the form \(\forall u\,\exists v\,R(e,u,v)\) with computable \(R\). A \(\Sigma^0_3\) predicate is an effective countable union of such predicates. A set is \(\Delta^0_3\) when both it and its complement are \(\Sigma^0_3\), equivalently when it is computable in \(0''\). A uniformly decidable family has one word test taking the family index as an extra argument. A \(\Pi^1_1\)-complete index set has the many-one complexity of well-foundedness of computable trees on \(\N\). In particular, no hyperarithmetic oracle decides it.
 
 \begin{theorem}\label{th:main}
 The following bounds hold for the recognition of \(\omega\)-stability of \(T_X\).
 
-\textup{(i)} If \(\liminf_n p_X(n)/n<\infty\), a \(0^{(\omega)}\)-oracle decides whether \(T_X\) is \(\omega\)-stable. If an integer \(b\ge1\) is given with \(p_X(n)\le bn\) for infinitely many \(n\), then \(0^{(6b+2)}\) suffices.
+\textup{(i)} Suppose \(\liminf_n d(n)<\infty\), where \(d(n)=p_X(n+1)-p_X(n)\). Then \(0''\) decides whether \(T_X\) is \(\omega\)-stable, with no bound supplied. The possible index sets in uniformly decidable families satisfying the hypothesis are exactly the \(\Delta^0_3\) sets. Under a common bound on the lower limit they are exactly the finite Boolean combinations of \(\Pi^0_2\) sets. Both classifications still hold with \(p_X(n)/n\) in place of \(d(n)\).
 
-\textup{(ii)} Fix any computable nondecreasing unbounded \(h:\N_{\ge1}\to\N_{\ge1}\). There is a uniformly computable sequence of binary word languages with \(p_X(n)=O(nh(n))\), with a constant independent of the index, for which the set of indices of \(\omega\)-stable theories is \(\Pi^1_1\)-complete. For every member \(p_X(n)/n\to\infty\).
+\textup{(ii)} Fix a computable nondecreasing unbounded \(h:\N_{\ge1}\to\N_{\ge1}\). For some uniformly decidable family of binary subshift languages the index set of \(\omega\)-stable theories is \(\Pi^1_1\)-complete, while for every member
+\[
+       d(n)\longrightarrow\infty,\qquad d(n)\le h(n)\quad
+       \text{for all sufficiently large }n .
+\]
+The upper bound begins at a length independent of the member. In particular \(p_X(n)/n\to\infty\) and \(p_X(n)=O(nh(n))\) with a uniform constant.
 
 \textup{(iii)} Each theory in this sequence has a uniformly decidable prime presentation on the same permutation \(S(j,k)=(j,k+1)\) of \(\N\times\Z\). An elementary embedding of this presentation into any computable model of the corresponding theory is uniformly computable from its atomic diagram. All nonalgebraic one-types have \(U\)-rank one.
 \end{theorem}
 
-The unrestricted \(\Pi^1_1\)-completeness of \(\omega\)-stability is recorded by Andrews \cite[slide 27]{andrews}. Peretyat'kin's finite-signature construction connects \(\omega\)-stability with superatomicity of a tree and controls the existence and computability of prime models \cite[Theorem 4.3]{peretyatkin}. That theorem takes a rich signature, as defined there. The reduct \(\{S,P\}\) here has one unary function and one unary predicate, and the interpretation of \(S\) in the prime presentations is fixed. Laskowski's work explains weak minimality in the broader setting of mutually algebraic structures \cite{laskowski}. In symbolic dynamics, Cenzer, Dashti, Toska and Wyman study the effective content of Cantor--Bendixson ranks \cite{cenzer}. Pavlov and Vanier bound the number of nonrecurrent orbits at linear complexity and use sparse encodings to realize Turing spectra at slow superlinear growth \cite[Lemma 3.3 and Theorem 4.7]{pv}. We use their orbit bound on the upper side. On the lower side, a decidable set of marked centers remembers an entire compact space, while its isolated centers give effective prime embeddings. These two facts let us compare recognition of \(\omega\)-stability on opposite sides of the same word-growth bound.
+The unrestricted \(\Pi^1_1\)-completeness of \(\omega\)-stability is recorded by Andrews \cite[slide 27]{andrews}. Peretyat'kin's finite-signature construction connects \(\omega\)-stability with superatomicity of a tree and controls the existence and computability of prime models \cite[Theorem 4.3]{peretyatkin}. That theorem takes a rich signature, as defined there. The reduct \(\{S,P\}\) here has one unary function and one unary predicate, and the interpretation of \(S\) in the prime presentations is fixed. Laskowski's work explains weak minimality in the broader setting of mutually algebraic structures \cite{laskowski}. In symbolic dynamics, Cenzer, Dashti, Toska and Wyman study the effective content of Cantor--Bendixson ranks \cite{cenzer}. Pavlov and Vanier bound the number of nonrecurrent orbits at linear complexity and use sparse encodings to realize Turing spectra at slow superlinear growth \cite[Lemma 3.3 and Theorem 4.7]{pv}. Our decision procedure uses branching of the word graph in both directions, including trajectories on which branching eventually stops. Its starting point is the construction of bounded-rank diagrams for minimal systems by Donoso, Durand, Maass and Petite \cite[Theorem 5.5]{ddmp}. In the present setting the diagrams need only recover one half of a point. Whether a diagram carries uncountably many paths reduces to a finite automaton reading its successive incidence matrices. To prove sharpness we construct periodic approximations whose limit points record the parity of a lower limit. A different construction gives the jump to \(\Pi^1_1\)-completeness by placing a compact space in a single cylinder while controlling the number of right special words at every large length.
 
 \section{Unary definable sets and their ranks}
 
@@ -77,22 +82,158 @@ At \(\alpha=0\) the assertion is infinitude. At a successor, Morley rank asks fo
 
 For example, take all binary sequences having at most one \(1\). There are \(n+1\) words of length \(n\). The first derivative is the all-zero point, and the second is empty. Thus \(x=x\) has Morley rank two and degree one, while each nonalgebraic one-type has \(U\)-rank one.
 
-\section{The linear bound}
+\section{Orbits and an isolation certificate}
 
 \begin{lemma}\label{lem:finite}
 Suppose \(X\) is a countable subshift and \(p_X(n)\le bn\) for infinitely many \(n\), with \(b\) a positive integer. If \(m\) is the number of aperiodic shift orbits, then \(m\le b\), \(X'\) has at most \(3m\) shift orbits, and \(X^{(3m+1)}=\varnothing\).
 \end{lemma}
 \begin{proof}
-A point is recurrent if each of its finite words occurs infinitely often. An aperiodic recurrent point has a perfect orbit closure: each cylinder meeting this closure contains infinitely many distinct translates of the point. A nonempty perfect compact metric space has uncountably many points. Thus all aperiodic points of \(X\) are nonrecurrent. The orbit bound of Pavlov and Vanier \cite[Lemma 3.3]{pv} applies with their weak-linear index \(t=b+1\), since \(p_X(n)-(b+1)n\le -n\) along an unbounded sequence. There are fewer than \(b+1\) nonrecurrent orbits.
+For an aperiodic point \(x\), its orbit closure is countable and compact, so it has an isolated point. The orbit is dense there and must contain that point. Translating its isolating cylinder gives a centered block of \(x\) occurring at exactly one site in \(x\). Such points are nonrecurrent. The bound on their orbits follows from Pavlov and Vanier \cite[Lemma 3.3]{pv} with weak-linear index \(b+1\). We give a direct count that will also be used in the formal proof.
+
+Take representatives \(x_1,\ldots,x_r\) of finitely many distinct aperiodic orbits. A common radius \(K\) may be chosen so that a match of the central radius-\(K\) block of \(x_i\) at position \(t\) of \(x_j\), together with the reverse match at position \(-t\), forces \(i=j\) and \(t=0\). To see this, first use a radius isolating each central block within its own orbit. For a fixed pair admitting both matches, fix one such displacement at this radius. At every sufficiently large radius the central block of \(x_i\) includes the copy of the isolating block of \(x_j\) at this fixed reverse displacement. Its occurrence in \(x_j\) then forces the new displacement to equal the fixed one. Matches at unbounded radii would give equality up to translation. Taking the maximum over the finitely many pairs gives \(K\).
+
+For \(n>2K\), place each center in each of the \(n-2K\) interior positions of a length-\(n\) block. Equality of two resulting words would give both matches with the difference of the two positions as displacement. Thus \(r(n-2K)\le p_X(n)\). Letting \(n\) run through the assumed subsequence gives \(r\le b\).
 
 Consider a nonisolated periodic point \(x\) of period \(q\). Choose points \(x_i\ne x\) agreeing with \(x\) on \([-i,i]\). Pass to a subsequence with a disagreement always on the same side, say the right, and translate each point to its first disagreement \(r_i>i\) on that side. Pass to a subsequence with \(r_i\bmod q\) fixed and with the translates convergent. Their limit agrees with a fixed translate of \(x\) throughout the negative half-line and differs at zero. It is aperiodic, since two periodic points that agree on a half-line agree everywhere. A left-side disagreement gives the opposite half-line. Each aperiodic orbit has at most one eventual periodic orbit on each side. Thus at most \(2m\) periodic orbits meet \(X'\). Together with the at most \(m\) aperiodic orbits this proves the orbit bound for \(X'\).
 
 Any nonempty countable compact metric space contains an isolated point. Derivatives of a subshift are shift-invariant, so at every nonempty stage at least one entire orbit disappears. After the first derivative at most \(3m\) stages remain.
 \end{proof}
 
-Here is the effective upper bound. For a cylinder \(C\) on a finite centered window put \(H_j(C)\) for \(C\cap X^{(j)}\ne\varnothing\), allowing the empty specification for the whole space. \(H_0\) is decidable. The next test \(H_{j+1}(C)\) says that for every integer \(r\ge1\) there is a larger centered window admitting \(r\) distinct extensions of \(C\) with \(H_j\) true. This is equivalent to the compact set \(C\cap X^{(j)}\) being infinite. Two quantifiers over integers suffice relative to \(H_j\), since each window has finitely many extensions. Induction gives a \(0^{(2j)}\) test uniformly in \(j\). By Lemma~\ref{lem:finite} and the perfect-set theorem for compact metric spaces, \(X\) is countable exactly when \(H_{3b+1}(X)\) fails, using \(X\) here for the unrestricted cylinder. When \(b\) is unknown, \(0''\) finds an integer satisfying \(\forall k\,\exists n\ge k\,[p_X(n)\le bn]\): word counts are computable and the lower-slope promise guarantees success. The join \(0^{(\omega)}\) then supplies the required finite jump. This proves Theorem~\ref{th:main}(i). The finite-jump exponent is an upper bound.
+\begin{proposition}\label{prop:list}
+For a binary subshift the following finite certificate exists exactly when \(X'\) has finitely many orbits. Start with \(Y=X'\). At each step specify a cylinder meeting \(Y\) in at most one point and remove all shifts of that cylinder from \(Y\). Require the final residue to be empty. Under the hypothesis of Lemma~\ref{lem:finite} on word counts, existence of a certificate is equivalent to countability.
+\end{proposition}
+\begin{proof}
+Every residue is compact and invariant. When it is nonempty and has only finitely many orbits, it is countable and has an isolated point. An isolating cylinder removes one orbit. Conversely, each step of a successful list removes at most one orbit. The isolated points of \(X\) form a countable set since the space has a countable basis. The last assertion now follows from Lemma~\ref{lem:finite}.
+\end{proof}
+
+This description has a direct reading in the language. Let \(F\) be the list used so far, and \(C\) a test cylinder. For finite \(I\subset\Z\), intersect \(C\) with the complements of the shifts by \(I\) of all cylinders on the list, giving a clopen set \(C_I\). Then
+\[
+ C\cap Y\ne\varnothing\quad\Longleftrightarrow\quad
+       \forall I\ \forall k\quad |X\cap C_I|\ge k .
+\]
+Indeed each finite cut meets \(X'\) precisely when its compact intersection with \(X\) is infinite. Use compactness in \(X'\) over the finite cuts. The inequality is witnessed by \(k\) disjoint subcylinders of \(C_I\) whose words occur. This gives a \(\Pi^0_2\) test. A cylinder contains at most one residual point if no coordinate admits hits for both values there. Checking a given list is consequently \(\Pi^0_3\), including the final emptiness test. Existence gives a \(\Sigma^0_4\) description independent of the slope. To reach the sharp bound we next replace isolation by recurrence of finite states.
 
 The first derivative in Lemma~\ref{lem:finite} matters. Take the closure of the periodic words with one \(1\) every \(2^j\) sites, \(j\ge1\), including their translates. Periods at least \(n\) give at most \(n+1\) words of length \(n\). The smaller periods contribute at most \(\sum_{2^j<n}2^j<2n\). There are infinitely many periodic orbits, each isolated by two consecutive occurrences of \(1\) at its prescribed gap. As the periods tend to infinity the additional points are precisely the configurations with a single \(1\) and the all-zero point. These form the first derivative. The second consists of the all-zero point, and the third is empty. The example has one aperiodic orbit and the formula \(x=x\) has Morley rank three.
+
+\section{A countability test at bounded branching levels}\label{sec:thin}
+
+Write \(d(n)=p_X(n+1)-p_X(n)\). A word of length \(n\) is right special if both letters can follow it in \(X\). Every word extends, so \(d(n)\) counts the right special words of length \(n\). Reversing all words leaves \(d\) unchanged. We work under the weaker hypothesis
+\[
+             \exists b\ \forall N\ \exists n\ge N\qquad d(n)\le b.           \tag{1}
+\]
+Indeed, if \(p_X(n)\le bn\) arbitrarily far out and \(d(n)>b\) eventually, summation gives a contradiction. We may increase \(b\) to a positive integer.
+
+The source of the bound is the return-word construction of Donoso, Durand, Maass and Petite \cite[Section 5]{ddmp}. They obtain finite topological rank for infinite minimal systems at bounded lower linear slope. Here the input can include isolated cycles of arbitrarily large period and points that eventually run around a cycle in only one direction. The latter can make a last visit to a special word. We keep the resulting infinite interval as a tile. We only require a count of the possible pasts, so we can use the same construction a second time with time reversed.
+
+\subsection{Paths of bounded width}
+
+A diagram has a root and successive finite vertex sets \(V_0,V_1,\ldots\) of size at most \(w\). Edges run forward one level at a time, including edges from the root to \(V_0\). Parallel edges are distinguished and their multiplicity may be countably infinite. A diamond along a path consists of a finite interval of edges and a different edge sequence with the same initial and terminal vertices on that interval.
+
+\begin{lemma}\label{lem:diamonds}
+The set of infinite paths from the root is uncountable exactly when some path has infinitely many pairwise disjoint diamonds. This property is recognized by a Büchi automaton on the sequence of incidence matrices with entries reduced to \(0,1,2\), where \(2\) means at least two.
+\end{lemma}
+\begin{proof}
+With disjoint intervals we can independently retain the original route or take its alternative on each interval. The first differing choice distinguishes two infinite paths. Conversely, in the absence of such a path, every path has some level beyond which it admits no diamond. Otherwise, choose intervals successively beyond the preceding endpoint. Fix a prefix ending at that level. Among its continuations without diamonds, once two extensions differ they can never occupy the same subsequent vertex. A set of \(w+1\) such continuations would therefore occupy \(w+1\) different vertices after the last of their finitely many first disagreements. There are only countably many prefixes and levels.
+
+Number the vertices using \(w\) labels, padding with unused labels. The automaton follows a main path. At a guessed step it starts following a second path from the same vertex, choosing a distinct first edge. If the targets coincide it requires multiplicity at least two. While separated, it tracks both vertices, and on meeting again it records a completion and continues in the single-path state. A completion on one step is allowed. The acceptance condition is infinitely many completions. Any diamond contains a first divergence followed by a reunion, and the rule also handles parallel edges. Thus the finite data in the statement suffice.
+\end{proof}
+
+\subsection{From words to two diagrams}
+
+Choose any strictly increasing sequence \(n_0,n_1,\ldots\) of positive lengths satisfying \(d(n_j)\le b\). At scale \(n\) mark a site \(a\) in a configuration \(x\) if the word \(x[a-n+1,a]\) is right special. The marks are nested as \(n\) increases, since every suffix of a right special word is right special. The type at a mark consists of the word and the next bit \(x(a+1)\). There are at most \(2b\) types at the chosen scales.
+
+A tile starts at a mark and ends just before the next mark. If there is no next mark, it continues forever. The type determines the entire tile together with the context of length \(n\) ending at its start. In fact, after taking the specified first step in the graph of length-\(n\) words, follow the unique outgoing edge at every ordinary vertex. Stop upon reaching another marked vertex. A repeated ordinary vertex before a return gives an infinite, ultimately periodic continuation. These alternatives are decidable by a finite search in the graph. All listed types occur, since each was read from an allowed word of length \(n+1\), and every step used after that word is forced. No assumption that arbitrary walks in the graph occur in \(X\) is needed.
+
+At level \(j\) put one vertex for each type at \(n_j\). Each offset \(i\) in a tile of type \(v\) at level zero gives a root edge to \(v\). For successive levels, draw one edge from a lower type \(u\) to an upper type \(v\) for each occurrence of a tile of type \(u\) in the subdivision of \(v\). Label the edge by the distance from the start of \(v\) to the start of this occurrence. Nesting of marks ensures a genuine subdivision. The lower types, including the first one, are determined by the upper type. At the last interior site of a finite tile the next letter is available, since the stopping vertex was read. For an infinite tile the lower marked positions and their types are eventually periodic. Thus one can count the occurrences of each lower type up to two by examining the preperiod and two full cycles. Root multiplicities are equally accessible.
+
+\begin{lemma}\label{lem:pasts}
+The two diagrams for \(X\) and its reversal have countable path sets if and only if \(X\) is countable.
+\end{lemma}
+\begin{proof}
+Along a path start with the root offset and add each successive edge label. At every level this gives a valid offset within its tile. For a fixed type and offset, the set of configurations having that tile around the origin at that offset is nonempty and clopen in \(X\). To check membership, read the starting context and the first step and check finitely many positions up to the origin. For nonemptiness take an occurrence of the type and translate. A specified upper offset places the origin in exactly one lower tile. Consequently the sets along a path are nested, and compactness gives a configuration realizing the whole path. A configuration realizes at most one path, since the last mark at or before the origin and its position inside every coarser tile are unique. This proves the countable-to-countable implication in each direction.
+
+For the converse, each realized path fixes the whole past \(x(-i)\), \(i\ge0\). The level-\(j\) type and offset fix at least \(n_j\) letters ending at the origin, including the context to the left of the mark if needed. A configuration missing from the diagram has, at some scale, no marked site at or to the left of the origin. On that half-line the successive vertices of the finite word graph follow a deterministic map. A repeated vertex forces a cycle, and repetitions occur arbitrarily far to the left. More explicitly, among the \(p_X(n)+1\) consecutive vertices ending at any nonpositive site two coincide, so the last of them lies on a cycle. The cycles are disjoint, and consecutive sites follow the same cycle. Thus only countably many pasts are missed over all scales. Countability of the forward diagram gives countably many pasts. The reverse diagram gives countably many futures. Together a past and a future determine at most one point.
+\end{proof}
+
+\begin{proposition}\label{prop:auto}
+Under (1) the second jump decides countability. For a fixed bound \(b\) the test, on its promise, is a finite Boolean combination of \(\Pi^0_2\) predicates, uniformly in the given language algorithm.
+\end{proposition}
+\begin{proof}
+For each proposed \(b\) the assertion that arbitrarily long lengths have \(d(n)\le b\) is \(\Pi^0_2\). With \(0''\) find a successful \(b\), then enumerate the good lengths in order without the oracle. All capped matrices in both directions are now computable. Apply effective Büchi determinization \cite[Theorem 3.10]{piterman} to the automaton of Lemma~\ref{lem:diamonds}. In its deterministic parity run the set of states visited infinitely often determines acceptance. For each state this recurrence is a \(\Pi^0_2\) test, since the finite computations witnessing a visit beyond a given time can be enumerated. For fixed \(b\) only a fixed finite collection of states is needed. By Lemma~\ref{lem:pasts}, countability holds exactly when both runs reject. The countability test for the color space gives the claimed test for the theory by Proposition~\ref{prop:types}.
+\end{proof}
+
+
+\section{Sharpness and the role of a common bound}\label{sec:clocks}
+
+The automaton in Proposition~\ref{prop:auto} has a fixed size once a branching bound has been fixed. This restriction on the range of possible index sets is exact. We give a uniform construction which also separates the cost of verifying the promise from the cost of deciding the promised problem. The input to the construction is an arbitrary computable sequence \(r_s\) of integers with \(0\le r_s\le s\), starting at \(s=0\).
+
+\begin{lemma}\label{lem:stream}
+There is a binary subshift \(X_r\) with uniformly decidable language having the following properties.
+\begin{enumerate}
+\item If \(m=\liminf_s r_s<\infty\), then \(\liminf_n p_{X_r}(n)/n\le m+4\). The space is countable exactly when \(m\) is even.
+\item If \(r_s\le B\) throughout, then \(p_{X_r}(n)\le 12(B+2)n\) for all positive \(n\).
+\item If \(r_s\to\infty\), the space is countable and \(d(n)\to\infty\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+At stage \(s\) keep one finite word \(U_j\) for each \(0\le j\le r_s\). Words at larger indices are discarded. Let \(T_{s-1}\) be the sum of the lengths of all periods output through stage \(s-1\), with \(T_{-1}=0\). Take
+\[
+             G_s=10(T_{s-1}+s+2).
+\]
+Retain all words still present and initialize every new or returning index \(j\) with the word \(1\,0^{G_s+j}1\). When \(r_s\) is odd replace the current word at \(r_s\) by
+\[
+                 U_{r_s}\,0^{G_s+s+1}\,U_{r_s}.
+\]
+No other word is doubled. Output, for each active index \(j\), the full periodic orbit of the period
+\[
+                     U_j\,0^{G_s+2s+2}.                                  \tag{2}
+\]
+Use the word length as the period length in the definition of \(T_s\), even if a smaller period would do. Let \(X_r\) be the closure of all output orbits together with zero and the translates of the sequence with a single \(1\). Discarding a word from the stage construction leaves every previously output orbit in the space.
+
+Fix \(n\ge1\) and take the first \(s\) with \(G_s\ge n\). All later periods are assembled from words active at stage \(s\) and single letters \(1\), with gaps of at least \(n\) zeros between pieces. A length-\(n\) window meets at most one piece in a nonzero symbol. Every window in a zero-padded piece already occurs at stage \(s\) or in the single-site orbit. Cylinders are open, so closure adds no words. This is the decision procedure.
+
+At length \(n=G_s\) the earlier stages contribute at most \(T_{s-1}\) words. Of the old pieces only those retained at stage \(s\) need be counted again. The new initializations and doublings split into singletons and old pieces at this length. A padded old piece \(U\) contributes at most \(n+|U|-1\) windows meeting it. The sum of the lengths of the retained pieces is at most \(T_{s-1}\). Hence
+\[
+ p_{X_r}(G_s)\le 2T_{s-1}+(r_s+1)G_s+G_s+1\le(r_s+4)G_s .
+\]
+For the uniform assertion, every period output at stage \(t\) has length at most \(5G_t\). Indeed, an initialized word has length at most \(G_t+t+2\), a retained word has length at most \(T_{t-1}\), and the doubling and final spacer together preserve the displayed bound by the choice of \(G_t\). For \(G_{s-1}<n\le G_s\) with \(s>0\),
+\[
+     T_{s-1}\le T_{s-2}+5(B+1)G_{s-1}\le(1+5(B+1))n .
+\]
+Counting earlier stages as above gives \(p_{X_r}(n)\le 2T_{s-1}+(B+2)n+1\), which implies the claimed constant. For \(s=0\) there are only the zero and single-site windows at these lengths.
+
+Now let the lower limit be \(m<\infty\). All smaller indices eventually retain fixed words. Index \(m\) is eventually always present. Each larger index is discarded infinitely often, or ceases to be active altogether. In any sequence of later and later stages using such larger indices, the last initialization times tend to infinity, even if the chosen indices vary. Indeed an intervening visit to \(m\) removes all of them simultaneously. The minimum gap between successive ones in these periodic configurations tends to infinity. Their only possible limits are zero and single-site points. A fixed word repeated with the exterior spacers in (2) tending to infinity gives at most its own orbit with zeros on both sides, and zero. Thus for even \(m\) the closure is countable.
+
+For odd \(m\) the surviving word there is doubled infinitely often. Place its first \(1\) at the origin. The successive words are nested prefixes, and (2) converges along these stages to a point \(x\) with no ones to the left of its first \(1\). Every finite window of \(x\) occurs infinitely often in \(x\). In fact, for a window touching the left zero padding take a sufficiently late copy following a gap longer than that padding. For an interior window take a prefix containing it and use the later copies of that prefix. The translates are distinct, since \(x\) has a first \(1\). Every cylinder meeting the orbit closure therefore contains infinitely many translates. This nonempty perfect subset of \(X_r\) proves uncountability.
+
+Finally suppose \(r_s\to\infty\). Every fixed index is eventually present permanently and doubled only finitely often. Across unbounded indices the minimum gap tends to infinity since initialization of index \(j\) occurs no earlier than stage \(j\). The same limit argument gives countability. The final words have pairwise distinct first internal gaps \(g_j\), since initialization assigns a different gap to each new index and later doublings preserve it. Each such word occurs padded on both sides by infinitely many zeros in a limit of (2). For every \(n>g_j\) the suffix
+\[
+                0^{n-g_j-1}\,1\,0^{g_j}
+\]
+can be followed by \(1\) in this limit and by \(0\) in the single-site orbit. These are distinct right special words at every sufficiently large common length for any finite selection of indices. Thus \(d(n)\to\infty\).
+\end{proof}
+
+\begin{theorem}\label{th:sharp}
+For uniformly decidable binary subshifts of finite lower linear slope, the possible countability index sets are exactly the \(\Delta^0_3\) sets. If the family is required to have a common bound on the lower slope, the possible sets are exactly the finite Boolean combinations of \(\Pi^0_2\) sets. The same two assertions hold with a bound on \(\liminf d(n)\) in place of the slope. For the common-bound realizations one may even impose a common bound on \(p_X(n)/n\) at every length.
+\end{theorem}
+\begin{proof}
+The upper assertions follow from Proposition~\ref{prop:auto} and the equivalence of \(\Delta^0_3\) with computability in \(0''\). In the common-bound assertion the same finite automaton construction works on the whole family, whether or not a bound is part of the input.
+
+For a \(\Delta^0_3\) set \(A\), write membership and nonmembership as countable effective unions of \(\Pi^0_2\) predicates. Interleave the lists, using even indices for membership and odd indices for nonmembership. On input \(e\) let predicate \(j\) have the form
+\(\forall u\,\exists v\,R(e,j,u,v)\) with \(R\) computable. At stage \(s\) the progress at \(j\) is the largest \(k\le s\) for which all \(u<k\) have witnesses \(v\le s\). This nondecreasing number increases infinitely often exactly when the predicate is true. Let \(r_s\) be the least \(j\le s\) making progress at that stage, using \(s\) if none does. The least true index is finite and equals \(\liminf r_s\). Lemma~\ref{lem:stream} gives the required family.
+
+For a Boolean combination of \(q\) predicates, run the same progress tests for these \(q\) predicates. At stage \(s\) let \(I_s\) be the set making progress. Merely evaluating the formula on \(I_s\) would lose the case in which two true predicates progress at alternating stages. Instead list all subsets \(J\) of the \(q\) tests in decreasing order of size, breaking ties arbitrarily. For each \(J\) monitor the minimum of its progress numbers, using \(s\) for the empty subset. Assign strictly increasing natural labels to this ordered list, with a label even precisely when the formula is true on that subset as its exact truth assignment. Take the least label whose monitor increases. If needed, use the last label as a default, and truncate the finitely many initial outputs to \(s\). A monitor increases infinitely often exactly when all members of \(J\) are true. The earliest such subset is the full set of true predicates. This gives the bounded stream required by the second assertion.
+\end{proof}
+
+The distinction between the two classes is strict. Enumerate finite Boolean formulas with leaves from a universal effective list of \(\Pi^0_2\) predicates, and let \(B_i\) be the set defined by formula \(i\). A single \(0''\) algorithm can evaluate each finite formula on each input. Thus \(\{i:i\notin B_i\}\) is \(\Delta^0_3\) and differs from every \(B_i\). This completes the proof of Theorem~\ref{th:main}(i).
+
+Taking \(A\) to be the second jump itself shows that the oracle bound is sharp even on a family with a common linear bound at all lengths. Indeed \(0''\) is \(\Sigma^0_2\), the complement of a single \(\Pi^0_2\) condition. There is a related distinction when no promise is made. Within any uniformly decidable family, each of the two conjunctions
+\[
+  \text{finite lower slope and countable},\qquad
+  \text{finite lower slope and uncountable}
+\]
+is \(\Sigma^0_3\). Existentially quantify a bound, require the corresponding \(\Pi^0_2\) slope test, and use the fixed-bound procedure. A finite Boolean combination of \(\Pi^0_2\) tests lies in \(\Delta^0_3\). Either conjunction can be made \(\Sigma^0_3\)-complete. Use the progress construction for a single \(\Sigma^0_3\)-complete set, put all its candidate witnesses on the selected parity and fill the opposite parity with false predicates. In the negative case \(r_s\to\infty\), and the third clause of Lemma~\ref{lem:stream} excludes even (1). This also proves both completeness statements with (1) as the complexity constraint.
+
 
 \section{Coding a tree into one color}
 
@@ -102,7 +243,7 @@ If \(R\) is well founded, a nonterminated member completes only finitely many bl
 
 Fix \(h\) from Theorem~\ref{th:main}. Choose computably integers \(d_0\ge3\), \(d_{j+1}\ge2d_j\) so that
 \[
- h(\lfloor d_j/3\rfloor)\ge 3^{j+1}.
+ h(\lfloor d_j/3\rfloor)\ge 3^{j+4}.
 \]
 Use the temporary alphabet \(\{\cdot,\#,a,b,c\}\). For \(z\in K_R\) put a marker \(\#\) at coordinate zero in a two-sided configuration \(v_z\). At \(d_{4i}\) place \(a,b,c\) according as \(z_i=0,1,!\). Put \(a,b,c\), respectively, at \(d_{4i+1},d_{4i+2},d_{4i+3}\), independently of \(z\). Fill all other sites with dots. Let \(Y_R\) be the closure of the translates of all \(v_z\).
 
@@ -123,7 +264,20 @@ To obtain a single binary predicate, assign the five letters distinct triples \(
 \]
 Let \(X_R\) consist of the nine phases of the resulting coded configurations. Consecutive ones occur exactly at block starts, including across block boundaries. Each phase is a clopen copy of \(Y_R\). A finite binary word can be checked by trying all phases, filling the two partial end blocks, decoding, and using Lemma~\ref{lem:sparse}. A window meets at most \(\lceil n/9\rceil+1\) blocks, so \(p_{X_R}(n)\le9p_{Y_R}(\lceil n/9\rceil+1)\). The constant in the \(O(nh(n))\) bound is uniform. The formula \(M(x)\) asserting the binary block for \(\#\) at \(x\) cuts out one clopen copy of \(K_R\). In particular Proposition~\ref{prop:rank} computes the Morley rank of this fixed formula from the derivatives of \(K_R\).
 
-The limit \(p_{X_R}(n)/n\to\infty\) can also be seen directly. Choose \(r\) different terminated centers. Take \(L\ge9\) so that their centered length-\((2L+1)\) words distinguish them and contain the marker block. In length \(n>2L\), put the center in each of the \(n-2L\) positions with room for those windows. The marker block appears only at its designated position anywhere on the orbit. Words obtained at different positions are therefore distinct, and at the same position the radius-\(L\) windows distinguish the \(r\) choices. This gives \(r(n-2L)\) words for each fixed \(r\).
+\begin{proposition}\label{prop:slow}
+For the coded family the number of right special binary words of length \(n\) tends to infinity and is at most \(h(n)\) for all sufficiently large \(n\), uniformly in the tree for the upper bound.
+\end{proposition}
+\begin{proof}
+For \(n\ge10\) every length-\(n\) word contains a block start \(11\), so its phase is known. A right special word can branch only at one of the three data bits of a block. In one of the two extensions the current letter is different from the dot. Fix such an occurrence. If every earlier block meeting the window is a dot, a choice of the current letter and the position of the branching bit already fixes the whole window. This accounts for at most \(15\) words.
+
+Otherwise there is an earlier occupied block. The occurrence is in a translate of an anchored configuration by Lemma~\ref{lem:sparse}. The current occupied site has coordinate \(d_j\). Its predecessor lies at most \(d_j/2\) from the anchor and within \(n\) sites of the current one in the temporary alphabet. Thus \(d_j\le 2n\). For each \(j\) there are at most three possible bit positions and at most \(3^{j+1}\) assignments up to and including this site. Everything earlier is fixed once these symbols are specified. If \(k\) sites \(d_j\) lie at or below \(2n\), this gives
+\[
+     d(n)\le 15+3\sum_{j=0}^{k-1}3^{j+1} \le 15+\tfrac92\,3^k.
+\]
+For \(k\ge1\), monotonicity and the spacing rule give \(h(n)\ge 3^{k+3}\), which suffices. For \(k=0\) it is enough to take \(n\) past the first time \(h\) reaches \(15\).
+
+For the other direction take \(r\) different terminated centers with marker blocks starting at zero. Their binary right rays form \(r\) distinct branches of a prefix tree, and the left rays are identical. Truncate at a depth distinguishing the \(r\) rays. The resulting finite tree has \(r-1\) binary branch vertices after unary vertices are suppressed. Each branch prefix has length at least nine, since the marker block is common. For \(n\) beyond the truncation depth, pad each such prefix on the left to length \(n\) by the common past. This gives \(r-1\) right special words. Different prefix lengths put the unique marker block in different positions. At equal lengths different prefixes remain distinct. Since \(r\) was arbitrary, \(d(n)\to\infty\). Summing the differences gives both assertions on \(p_X\) in Theorem~\ref{th:main}(ii).
+\end{proof}
 
 \section{Effective prime embeddings and completeness}
 
@@ -140,15 +294,20 @@ Finally \(X_R\) is countable exactly when \(K_R\) is countable, by Lemma~\ref{le
 \]
 The tree normal form supplies a uniformly computable sequence with \(\Pi^1_1\)-complete well-founded indices \cite[Theorem 6.3.3]{vanoosten}. Adjoining the empty root preserves ill-foundedness. For the upper bound, a compact color space is uncountable exactly when its extendable windows contain a binary tree of nested cylinders with incompatible children and diameters tending to zero. Split inside the perfect kernel in one direction, and apply compactness along each branch in the other. Existence of such a tree is \(\Sigma^1_1\) relative to the language, completing the proof.
 
+\section{Formal proofs of the two countability criteria}
+The accompanying Lean development takes a subshift to be a closed set of functions \(\Z\to\{0,1\}\) invariant under all integer shifts. The theorem \texttt{countable\_iff\_test} in \texttt{OrbitMain} proves the finite certificate characterization from the lower linear bound, with witnesses expressed by finite partial words and the language predicate. In \texttt{OrbitCriterion}, \texttt{branching\_criterion} gives the two-diagram equivalence directly from bounds on the first differences along any strictly increasing sequence. The index \(n\) there denotes a window of length \(n+1\). The proof includes the finite-width path argument, the realization and uniqueness of codes, and the finite bound for missed pasts at each level. A diamond in the code is expressed by a change of path after a fixed prefix with unchanged eventual tail. The first divergence and the subsequent reunion give the interval in Lemma~\ref{lem:diamonds}. The formal statements concern countability. The effective interpretation, automata, hierarchy arguments, constructions of hard families and model theory are proved in the text.
+
 \section*{Acknowledgment}
-Zirun Nie requested a new problem in model theory and a comparison with prior results. \mbox{Astra}, the GPT-6-family assistant in OpenAI Codex, formulated the question, proved the bounds, checked the relevant literature, tested the coding, and wrote the manuscript.
+Zirun Nie proposed the model-theoretic direction and asked for a sharp comparison with prior work. Astra, the GPT-6-family assistant in OpenAI Codex, developed the constructions and proofs, checked the literature and wrote the manuscript. For this revision Astra found the two-diagram procedure, constructed the matching lower bounds, refined the sparse coding to control the first difference and wrote and checked the Lean development.
 
 \begin{thebibliography}{9}
 \bibitem{andrews} U. Andrews, \href{https://conferences.leeds.ac.uk/lc2016/wp-content/uploads/sites/4/2017/01/s-Andrews-2.pdf}{Computable Model Theory, Part 2}, Logic Colloquium, Leeds, 2016, slide 27.
 \bibitem{cenzer} D. Cenzer, A. Dashti, F. Toska and S. Wyman, \href{https://doi.org/10.1007/s00224-011-9358-z}{Computability of countable subshifts in one dimension}, \emph{Theory Comput. Syst.} 51 (2012), 352--371.
+\bibitem{ddmp} S. Donoso, F. Durand, A. Maass and S. Petite, \href{https://arxiv.org/abs/2003.06328v2}{Interplay between finite topological rank minimal Cantor systems, \(\mathcal S\)-adic subshifts and their complexity}, arXiv:2003.06328v2 (2020).
 \bibitem{laskowski} M. C. Laskowski, \href{https://doi.org/10.2178/jsl.7801120}{Mutually algebraic structures and expansions by predicates}, \emph{J. Symbolic Logic} 78 (2013), 185--194.
 \bibitem{pv} R. Pavlov and P. Vanier, \href{https://doi.org/10.3934/dcds.2020334}{The relationship between word complexity and computational complexity in subshifts}, \emph{Discrete Contin. Dyn. Syst.} 41 (2021), 1627--1648.
 \bibitem{peretyatkin} M. G. Peretyat'kin, \href{https://doi.org/10.33048/semi.2024.21.021}{The Tarski--Lindenbaum algebra of the class of prime models with infinite algorithmic dimensions having omega-stable theories}, \emph{Sib. Electron. Math. Rep.} 21 (2024), 277--292.
+\bibitem{piterman} N. Piterman, \href{https://doi.org/10.2168/LMCS-3(3:5)2007}{From nondeterministic Büchi and Streett automata to deterministic parity automata}, \emph{Log. Methods Comput. Sci.} 3 (2007), no. 3, article 5.
 \bibitem{vanoosten} J. van Oosten, \href{https://webspace.science.uu.nl/~ooste110/syllabi/compthmoeder.pdf}{\emph{Basic Computability Theory}}, Utrecht University, revised 2013, Theorem 6.3.3.
 \end{thebibliography}
 \end{document}
