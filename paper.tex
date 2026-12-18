@@ -1,14 +1,10 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -18,11 +14,18 @@
 \newcommand{\MR}{\operatorname{MR}}
 \newcommand{\orb}{\operatorname{orb}}
 \hypersetup{pdftitle={A word-complexity threshold for omega-stability in colored successor structures},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries A word-complexity threshold for ω-stability in colored successor structures\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-Version 2, 12 December 2026\quad (first posted 6 December 2026)
+{\fontsize{19bp}{23bp}\selectfont\bfseries A word-complexity threshold\\ for ω-stability in colored successor structures\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.0, 12 December 2026\quad (first posted 6 December 2026)
 \end{center}
 \noindent\textbf{Abstract.}
 When does a decidable set of finite color patterns determine an \(\omega\)-stable theory? For a free permutation with one unary color we give a threshold in terms of \(d(n)=p(n+1)-p(n)\), the first difference of the word complexity. If \(\liminf d(n)<\infty\), the second Turing jump decides stability in this sense, and the bound is sharp. The possible index sets in uniformly decidable families are exactly the \(\Delta^0_3\) sets. A common bound on the lower limit restricts them to the finite Boolean combinations of \(\Pi^0_2\) sets, all realized at linear complexity. The proof codes pasts and futures by paths in two diagrams of bounded width. In the opposite direction, let \(h\) be any computable nondecreasing unbounded function. Recognition is \(\Pi^1_1\)-complete on a family with \(d(n)\to\infty\) and \(d(n)\le h(n)\) eventually, even with uniformly decidable prime models on a fixed permutation. We also determine unary Morley ranks and degrees from the color space.
