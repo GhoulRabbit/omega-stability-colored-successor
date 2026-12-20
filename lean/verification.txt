@@ -153,6 +153,121 @@ OrbitWindow.lean  SHA-256 e92c873186d2ffb0650c305fd1f9a2c45fef77b612c28e1117d639
   OrbitPeel.cyl_basis [Classical.choice, Quot.sound, propext]
   OrbitPeel.isolate [Classical.choice, Quot.sound, propext]
   OrbitPeel.orb_sub []
+SccBasis.lean  SHA-256 97703a3714cc99af7a34922e9ec009611e4179c4d2a8cef779c45f355db676d7
+  Scc.on_atom [Classical.choice, Quot.sound, propext]
+  Scc.op_ext [Classical.choice, Quot.sound, propext]
+  Scc.read_atom [Classical.choice, Quot.sound, propext]
+  Scc.read_coeff [Classical.choice, Quot.sound, propext]
+  Scc.read_pos [Classical.choice, Quot.sound, propext]
+  Scc.read_counts [Classical.choice, Quot.sound, propext]
+  Scc.cons_weight [Classical.choice, Quot.sound, propext]
+  Scc.nil_weight [Classical.choice, Quot.sound, propext]
+SccBudget.lean  SHA-256 c1d9ed808b2dd34584673b081c3e00b0603acfea391bd7b9216073e7b6bfc2d3
+  Scc.read_singleton [Classical.choice, Quot.sound, propext]
+  Scc.returns_singleton [Classical.choice, Quot.sound, propext]
+  Scc.retained_id [Classical.choice, Quot.sound, propext]
+  Scc.Graph.budget [Classical.choice, Quot.sound, propext]
+  Scc.Graph.two_edges [Classical.choice, Quot.sound, propext]
+  Scc.same_refl [Classical.choice, Quot.sound, propext]
+  Scc.Graph.nonzero [Classical.choice, Quot.sound, propext]
+SccCap.lean  SHA-256 89f97906ba123f69f8f18a349aadacac8d67da11ca68f66a1c25eed7c53a263e
+  Scc.Below.absL [Classical.choice, Quot.sound, propext]
+  Scc.Below.absR [Classical.choice, Quot.sound, propext]
+  Scc.read_unit [Classical.choice, Quot.sound, propext]
+  Scc.quiet_thin [Classical.choice, Quot.sound, propext]
+SccCoeff.lean  SHA-256 e569181fecc514ecf5883dd61cb9e1cde9e1b9368e1ce969424776326d549ee0
+  Scc.action [Classical.choice, Quot.sound, propext]
+  Scc.Positive.follows [Classical.choice, Quot.sound, propext]
+  Scc.action_off [Classical.choice, Quot.sound, propext]
+  Scc.Positive.act [Classical.choice, Quot.sound, propext]
+  Scc.Positive.entry [Classical.choice, Quot.sound, propext]
+  Scc.Positive.mul [Classical.choice, Quot.sound, propext]
+SccColumns.lean  SHA-256 72c7d20b0066a48d8fe3773f0dbf777cc0d8d2e0992df77f4d367a62cb8c345e
+  Scc.fill_apply [Classical.choice, Quot.sound, propext]
+  Scc.fill_ne [Classical.choice, Quot.sound, propext]
+  Scc.Thin.columns [Classical.choice, Quot.sound, propext]
+  Scc.Thin.separate [Classical.choice, Quot.sound, propext]
+SccCycle.lean  SHA-256 de0de00e306a1c07fad4fc7a4be871c89ac53373992e7cf3ca57c524957a1083
+  Scc.two_visits [Classical.choice, Quot.sound, propext]
+  Scc.Graph.cycle_segment [Classical.choice, Quot.sound, propext]
+  Scc.Graph.cycle_column [Classical.choice, Quot.sound, propext]
+  Scc.propagate [Classical.choice, Quot.sound, propext]
+SccDeep.lean  SHA-256 64c31255234d0f80192ab1753e3c309f0ce4af16d2bf5174f82481a75110f798
+  Scc.preimage_deep [Classical.choice, Quot.sound, propext]
+  Scc.Thin.detect [Classical.choice, Quot.sound, propext]
+  Scc.Thin.bound [Classical.choice, Quot.sound, propext]
+SccDouble.lean  SHA-256 71842c80c2b179907b899a77b21df47767bb09fbc731ce24e5995e5366597128
+  Scc.recurrent_in_class [Classical.choice, Quot.sound, propext]
+  Scc.double_left [Classical.choice, Quot.sound, propext]
+  Scc.double_right [Classical.choice, Quot.sound, propext]
+  Scc.double_reach [Classical.choice, Quot.sound, propext]
+  Scc.double_excludes [Classical.choice, Quot.sound, propext]
+SccLedger.lean  SHA-256 e23e1f35c55ceea1202b1d9311f09de97dfd1f6f75c23b3a1b810613b91cd2d5
+  Scc.Graph.ledger [Classical.choice, Quot.sound, propext]
+  Scc.Graph.monotone [Classical.choice, Quot.sound, propext]
+SccLost.lean  SHA-256 4bc00fd9562310bfaf9e2339906d8da004adc9ffda3b03aa5fdab9b47f57f1c7
+  Scc.Graph.fixed_atom [Classical.choice, Quot.sound, propext]
+  Scc.Graph.lift_lost [Classical.choice, Quot.sound, propext]
+  Scc.Graph.lose_zero [Classical.choice, Quot.sound, propext]
+  Scc.count_fixed [Classical.choice, Quot.sound, propext]
+SccOrder.lean  SHA-256 94e828070fe63087baea47394981b2eba18a0ad3bc42aa50651e0a1c24f516af
+  Scc.Thin.source [Classical.choice, Quot.sound, propext]
+  Scc.deep_closed [Classical.choice, Quot.sound, propext]
+  Scc.deep_zero [Classical.choice, Quot.sound, propext]
+SccProduct.lean  SHA-256 76130527bdfeb1786404f7472c78af9f57f1a521a54a433812097eb91248a06f
+  Scc.step [Classical.choice, Quot.sound, propext]
+  Scc.factor [Classical.choice, Quot.sound, propext]
+  Scc.left_image [Classical.choice, Quot.sound, propext]
+  Scc.follow_comp [Classical.choice, Quot.sound, propext]
+  Scc.exact_comp [Classical.choice, Quot.sound, propext]
+  Scc.loop_lift [Classical.choice, Quot.sound, propext]
+SccRank.lean  SHA-256 e80d754bc652b6b7e9321abb3c53e117fb4d27ad392c92249c6fa0b149be87b7
+  Scc.lift_coords [Classical.choice, Quot.sound, propext]
+  Scc.rank_budget [Classical.choice, Quot.sound, propext]
+SccStrict.lean  SHA-256 bd7227af401f528e41684b6e6b0f17a8b0b57d26ee4fce952a4e3b5b82bb25e5
+  Scc.Graph.strict [Classical.choice, Quot.sound, propext]
+SccThreshold.lean  SHA-256 aa7f78f8904cf07a61a267f3dba6aa0fb7878b4ddf2a61f5bfe087545279b81d
+  Scc.Costs.accounting [Classical.choice, Quot.sound, propext]
+  Scc.Costs.parity [Classical.choice, Quot.sound, propext]
+  Scc.Costs.exists_run [Classical.choice, Quot.sound, propext]
+  Scc.Costs.realized [Classical.choice, Quot.sound, propext]
+  Scc.Costs.bound [Classical.choice, Quot.sound, propext]
+  Scc.Costs.largest [Classical.choice, Quot.sound, propext]
+  Scc.Costs.extend [Classical.choice, Quot.sound, propext]
+  Scc.Costs.monotone [Classical.choice, Quot.sound, propext]
+  Scc.Costs.test [Classical.choice, Quot.sound, propext]
+SccTransfer.lean  SHA-256 662ba6a695008074241261c2912ee0499d2593be509b7fca4e0024f8c318ce80
+  Scc.once [Quot.sound, propext]
+  Scc.lift_count [Classical.choice, Quot.sound, propext]
+  Scc.exchange [Classical.choice, Quot.sound, propext]
+  Scc.hit_iff_mem [Classical.choice, Quot.sound, propext]
+  Scc.trace_composite [Classical.choice, Quot.sound, propext]
+  Scc.closed_twice [Classical.choice, Quot.sound, propext]
+  Scc.move_thin [Classical.choice, Quot.sound, propext]
+  Scc.move_returns [Classical.choice, Quot.sound, propext]
+  Scc.move_vertices [Classical.choice, Quot.sound, propext]
+SccWalk.lean  SHA-256 ac8f0f20e0eac779f41349c817029c390cab9c7ed9943763d2a2236723ff45bb
+  Scc.Graph.flux [Classical.choice, Quot.sound, propext]
+  Scc.Graph.push_atom [Classical.choice, Quot.sound, propext]
+  Scc.Graph.commute [Classical.choice, Quot.sound, propext]
+  Scc.Graph.commute_power [Classical.choice, Quot.sound, propext]
+  Scc.Graph.cut []
+SparsePath.lean  SHA-256 dd99ccb00a56b2a4d007da8799ea9c381a8eaaba1265e20ff769a7d3a51f9ada
+  SparseTape.Schedule.old_choices [Classical.choice, Quot.sound, propext]
+  SparseTape.Schedule.single [Classical.choice, Quot.sound, propext]
+  SparseTape.Schedule.faithful [Classical.choice, Quot.sound, propext]
+  SparseTape.Schedule.count [Classical.choice, Quot.sound, propext]
+SparseScore.lean  SHA-256 15f967101c8af946c8b54b820f79ecdda3f02c43996e5b470c258917fa95bcfd
+  SparseTape.early [Quot.sound, propext]
+  SparseTape.late [Classical.choice, Quot.sound, propext]
+  SparseTape.next_diff [Classical.choice, Quot.sound, propext]
+  SparseTape.early_all [Classical.choice, Quot.sound, propext]
+  SparseTape.score_difference [Classical.choice, Quot.sound, propext]
+  SparseTape.unused_gaps [Classical.choice, Quot.sound, propext]
+SparseSplit.lean  SHA-256 9ae9a37ba490d7f674e076af9c2588a33543efb34f0e248492cd22ada8d6d762
+  SparseTape.mem_patterns [Classical.choice, Quot.sound, propext]
+  SparseTape.pattern_step [Classical.choice, Quot.sound, propext]
+  SparseTape.pattern_count [Classical.choice, Quot.sound, propext]
 
-21 local modules passed.
+41 local modules passed.
 Exit status 0.

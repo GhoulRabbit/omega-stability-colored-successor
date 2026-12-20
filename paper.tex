@@ -6,6 +6,7 @@
 \setmathfont{texgyretermes-math.otf}
 \setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\N}{\mathbb N}
@@ -25,35 +26,70 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries A word-complexity threshold\\ for ω-stability in colored successor structures\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 2.0, 12 December 2026\quad (first posted 6 December 2026)
+\vspace{3pt}Version 3.0, 21 December 2026\quad (first posted 6 December 2026)
 \end{center}
-\noindent\textbf{Abstract.}
-When does a decidable set of finite color patterns determine an \(\omega\)-stable theory? For a free permutation with one unary color we give a threshold in terms of \(d(n)=p(n+1)-p(n)\), the first difference of the word complexity. If \(\liminf d(n)<\infty\), the second Turing jump decides stability in this sense, and the bound is sharp. The possible index sets in uniformly decidable families are exactly the \(\Delta^0_3\) sets. A common bound on the lower limit restricts them to the finite Boolean combinations of \(\Pi^0_2\) sets, all realized at linear complexity. The proof codes pasts and futures by paths in two diagrams of bounded width. In the opposite direction, let \(h\) be any computable nondecreasing unbounded function. Recognition is \(\Pi^1_1\)-complete on a family with \(d(n)\to\infty\) and \(d(n)\le h(n)\) eventually, even with uniformly decidable prime models on a fixed permutation. We also determine unary Morley ranks and degrees from the color space.
+\noindent\textbf{Abstract.} How much can the number of allowed words tell us about the countability of a subshift? Write $p(n)$ for the number of words of length $n$ and $d(n)=p(n+1)-p(n)$. With a decidable language and $\liminf d(n)\le b$, uncountability has exactly $2b-1$ levels of difference over $\Pi^0_2$, for every positive integer $b$. The same classification holds under a bound $b$ on the lower or upper limit of $p(n)/n$. It is sharp even at upper slope exactly $b$. At the heart of the upper bound is a loss of dimension on a graph whenever a recurrent choice appears and then disappears. For countable shifts the maximum Cantor--Bendixson height is $b+2$ under either lower limit bound. With upper slope at most $b$ it falls to $b+1$, and rises again at $b+1/2$. In the opposite regime we can fix the entire function $p$, with $d(n)$ tending to infinity arbitrarily slowly, and still have $\Pi^1_1$-complete countability. These bounds classify $\omega$-stability for a free permutation with one unary color. Even the last family admits uniformly decidable prime models on a single prescribed permutation.
 
-\section{Finite observations and complete types}
+\section{The cost of recognizing countability}
 
-Consider a point on a doubly infinite string of black and white sites. A finite observation records a word around the point. Few observations may be possible at each length even when the theory admits continuum many complete descriptions of a single variable. How slowly can the number of observations grow while distinguishing countably many descriptions from uncountably many remains as hard as recognizing well-founded computable trees?
+Suppose that for arbitrarily large $n$ just one binary word of length $n$ can be followed by either bit. On the shift of tapes with at most one $1$ a block of zeros has this property, but taking the exit uses up the only $1$. In the rotation coding of Section~\ref{sec:slopes} at an irrational slope the single fork at each length is visited repeatedly. These two possibilities differ by a continuum of points. With a decision procedure for the finite words, the distinction can be made by asking whether one computably observable event recurs infinitely often. Allow two such words and one recurrence question no longer suffices. The exact cost is three nested tests.
 
-Let \(X\) be a nonempty binary \emph{subshift}, a closed, shift-invariant subset of \(\{0,1\}^{\Z}\), with its product topology. Write \(\Lang(X)\) for the words appearing in its points and \(p_X(n)=|\Lang(X)\cap\{0,1\}^n|\). The shift is \((\sigma y)(i)=y(i+1)\). Our signature consists of a permutation \(S\) and a unary predicate \(P\). We name the definable inverse \(S^{-1}\) when discussing quantifier elimination. The theory \(T_X\) says that \(S\) has no finite orbits, that words outside \(\Lang(X)\) never occur, and that every word in \(\Lang(X)\) occurs at arbitrarily many distinct sites. A word of length \(n\) at \(a\) records the truth values of \(P(S^i a)\), \(0\le i<n\). The input throughout is a decision procedure for \(\Lang(X)\). Equivalently one may supply a decision procedure for \(T_X\), since word occurrence is a sentence and Proposition~\ref{prop:types} proves the converse.
-
-A countable theory is \(\omega\)-stable when over each countable parameter set there are only countably many complete one-types. A one-type specifies the truth of every formula in one free variable and can be realized in an elementary extension. Write \(0''\) for the second Turing jump. A \(\Pi^0_2\) predicate has the form \(\forall u\,\exists v\,R(e,u,v)\) with computable \(R\). A \(\Sigma^0_3\) predicate is an effective countable union of such predicates. A set is \(\Delta^0_3\) when both it and its complement are \(\Sigma^0_3\), equivalently when it is computable in \(0''\). A uniformly decidable family has one word test taking the family index as an extra argument. A \(\Pi^1_1\)-complete index set has the many-one complexity of well-foundedness of computable trees on \(\N\). In particular, no hyperarithmetic oracle decides it.
-
-\begin{theorem}\label{th:main}
-The following bounds hold for the recognition of \(\omega\)-stability of \(T_X\).
-
-\textup{(i)} Suppose \(\liminf_n d(n)<\infty\), where \(d(n)=p_X(n+1)-p_X(n)\). Then \(0''\) decides whether \(T_X\) is \(\omega\)-stable, with no bound supplied. The possible index sets in uniformly decidable families satisfying the hypothesis are exactly the \(\Delta^0_3\) sets. Under a common bound on the lower limit they are exactly the finite Boolean combinations of \(\Pi^0_2\) sets. Both classifications still hold with \(p_X(n)/n\) in place of \(d(n)\).
-
-\textup{(ii)} Fix a computable nondecreasing unbounded \(h:\N_{\ge1}\to\N_{\ge1}\). For some uniformly decidable family of binary subshift languages the index set of \(\omega\)-stable theories is \(\Pi^1_1\)-complete, while for every member
+Let $X$ be a nonempty subshift over a finite alphabet $A$. Thus $X$ is a closed subset of $A^{\Z}$ invariant under the shift $(\sigma x)(j)=x(j+1)$ and its inverse. Its language $\Lang(X)$ consists of its finite contiguous words. Put
 \[
-       d(n)\longrightarrow\infty,\qquad d(n)\le h(n)\quad
-       \text{for all sufficiently large }n .
+  p_X(n)=|\Lang(X)\cap A^n|,\qquad d_X(n)=p_X(n+1)-p_X(n).
 \]
-The upper bound begins at a length independent of the member. In particular \(p_X(n)/n\to\infty\) and \(p_X(n)=O(nh(n))\) with a uniform constant.
+When $X$ is clear we write $p,d$. Every word extends to the right. A word with $a$ possible next letters contributes $a-1$ to $d(n)$. In particular $d(n)$ counts right special words, those with more than one continuation, in the binary case.
 
-\textup{(iii)} Each theory in this sequence has a uniformly decidable prime presentation on the same permutation \(S(j,k)=(j,k+1)\) of \(\N\times\Z\). An elementary embedding of this presentation into any computable model of the corresponding theory is uniformly computable from its atomic diagram. All nonalgebraic one-types have \(U\)-rank one.
+A family $(X_e)_{e\in\N}$ is uniformly decidable if one algorithm decides $w\in\Lang(X_e)$ from $e,w$. A $\Pi^0_2$ set has the form $\{e:\forall u\,\exists v\,R(e,u,v)\}$ for a computable relation $R$. Equivalently, a computable test succeeds at infinitely many stages. Indeed, at stage $s$ compute the largest $a\le s$ such that every $u<a$ has a witness $v\le s$, and signal each increase. For $r\ge1$ write $D_r(\Pi^0_2)$ for the following class. Given
+\[
+ A_1\supseteq A_2\supseteq\cdots\supseteq A_r,\qquad A_i\in\Pi^0_2,
+\]
+accept $e$ precisely when the largest $i$ for which $e\in A_i$ is odd, taking the maximum of the empty set to be zero. Thus $D_3$ uses $A_1\setminus(A_2\setminus A_3)$. We use the same convention for Borel classes on spaces of languages, with $G_\delta$ sets as the starting class.
+
+\begin{theorem}\label{th:bound}
+Fix a positive integer $b$. Among uniformly decidable families satisfying
+\[
+                       \liminf_{n\to\infty}d_{X_e}(n)\le b
+                        \qquad\text{for every }e,
+\]
+the possible index sets $\{e:X_e\text{ is uncountable}\}$ are exactly $D_{2b-1}(\Pi^0_2)$. The same conclusion holds for the promise $\liminf_n p_{X_e}(n)/n\le b$. For each computable nondecreasing unbounded $h:\N_{\ge1}\to\N_{\ge1}$, the realizing families can be binary and satisfy, simultaneously for all inputs,
+\[
+                  \limsup_n p_{X_e}(n)/n=b,\qquad
+                  p_{X_e}(n)\le bn+h(n)\quad(n\ge1).
+\]
+For $b=1$ one may even fix $p_{X_e}(n)=n+1$ at every length.
 \end{theorem}
 
-The unrestricted \(\Pi^1_1\)-completeness of \(\omega\)-stability is recorded by Andrews \cite[slide 27]{andrews}. Peretyat'kin's finite-signature construction connects \(\omega\)-stability with superatomicity of a tree and controls the existence and computability of prime models \cite[Theorem 4.3]{peretyatkin}. That theorem takes a rich signature, as defined there. The reduct \(\{S,P\}\) here has one unary function and one unary predicate, and the interpretation of \(S\) in the prime presentations is fixed. Laskowski's work explains weak minimality in the broader setting of mutually algebraic structures \cite{laskowski}. In symbolic dynamics, Cenzer, Dashti, Toska and Wyman study the effective content of Cantor--Bendixson ranks \cite{cenzer}. Pavlov and Vanier bound the number of nonrecurrent orbits at linear complexity and use sparse encodings to realize Turing spectra at slow superlinear growth \cite[Lemma 3.3 and Theorem 4.7]{pv}. Our decision procedure uses branching of the word graph in both directions, including trajectories on which branching eventually stops. Its starting point is the construction of bounded-rank diagrams for minimal systems by Donoso, Durand, Maass and Petite \cite[Theorem 5.5]{ddmp}. In the present setting the diagrams need only recover one half of a point. Whether a diagram carries uncountably many paths reduces to a finite automaton reading its successive incidence matrices. To prove sharpness we construct periodic approximations whose limit points record the parity of a lower limit. A different construction gives the jump to \(\Pi^1_1\)-completeness by placing a compact space in a single cylinder while controlling the number of right special words at every large length.
+The number of tests is sharp. Enumerate primitive recursive matrices in the definition of $\Pi^0_2$, allowing the existential witness to include a computation history. Enumerate $r$-tuples and replace each entry by its intersection with all the preceding ones. This gives a universal $D_r$ predicate $U(i,e)$ on pairs. The complement of $U(e,e)$ belongs to $D_{r+1}$ by prepending the whole space. It lies outside $D_r$ by diagonalization. For $b=0$ the promise on $d$ forces some $d(n)=0$, so the word graph at that length consists of cycles. The slope promise implies the difference promise for any nonnegative integer $b$, by summation.
+
+In particular, for a promise $\limsup p(n)/n\le c$ with $b\le c<b+1$ the answer stays $D_{2b-1}(\Pi^0_2)$. Indeed, an eventual lower bound $b+1$ on $d(n)$ would force a lower slope of at least $b+1$, and examples of upper slope $b$ suffice.
+
+Without a common bound the index sets are exactly $\Delta^0_3$, the sets computable in the second Turing jump $0''$. We prove this together with Theorem~\ref{th:bound}. The other side of the threshold has a different feature. Even complete knowledge of the complexity function can coexist with the full difficulty of well-foundedness. For example, one can choose a common sequence of word counts, keeping the first difference eventually below $\log\log n$, in a family where detecting countability is already as hard as deciding whether a computable tree is well founded.
+
+\begin{theorem}\label{th:main}
+For every computable nondecreasing unbounded $h:\N_{\ge1}\to\N_{\ge1}$ there is a uniformly decidable family $(X_e)$ of binary shifts and one computable $p$ with
+\[
+ p_{X_e}(n)=p(n)\quad(e\in\N,\ n\ge1),\qquad
+ d(n)\longrightarrow\infty,\qquad d(n)\le h(n)\ \text{eventually}.
+\]
+The set of $e$ for which $X_e$ is countable is $\Pi^1_1$-complete under many-one reductions. The associated colored successor theories have uniformly decidable prime presentations on one fixed permutation. From the atomic diagram of any computable model of the same theory one can uniformly compute an elementary embedding of the prime presentation into it.
+\end{theorem}
+
+For $A=\{0,1\}$ we work with a permutation $S$ and a unary predicate $P$. We name $S^{-1}$ when discussing quantifier elimination. The theory $T_X$ requires $S$ to act freely, forbids words outside $\Lang(X)$ and requires every allowed word at arbitrarily many distinct sites. A word at $a$ records $P(S^i a)$ for $0\le i<n$. A complete theory in a countable language is $\omega$-stable when over each countable parameter set there are only countably many complete one-types. Proposition~\ref{prop:types} identifies this condition with countability of $X$ and interconverts the two decision procedures. Thus the complements of the sets in Theorem~\ref{th:bound} describe recognition of $\omega$-stability under either promise. The maximum Morley rank of $x=x$ in the $\omega$-stable case is $b+2$ under either lower limit promise. For upper slope it has a different threshold, halfway between consecutive integers (Corollary~\ref{cor:upperrank}).
+
+\subsection*{Where the number of tests comes from}
+
+At a length with $d(n)\le b$, retain the strongly connected components of the word graph in which a genuine choice is possible. Collapse deterministic stretches. At most $b$ vertices remain. A path at a higher level projects to a path at a lower level, so the relevant finite data consist of a vertex map and a matrix of edge counts. Two occurrences of an edge in its own image give two distinct ways to lift it. On a sequence of levels with the same return data this gives a Cantor set. With no such doubling there are only countably many paths.
+
+A finite automaton could recognize the returns, but its number of states disguises the cost of the test. We count instead the returning edges minus the fixed vertices. Between two returns without doubling, a return with doubling forces this difference to drop. The key step turns the segment between two uses of an edge into an extra circulation. It occupies one dimension even after we allow for all vertices lost in passing to the smaller return. This accounts for the two tests per unit of branching and the missing final test.
+
+To realize these costs take a finite list of slopes for mechanical words. To stop refining a slope we can fix a rational value in a small interval. All the required short words survive in a single periodic orbit. At long lengths its cost is bounded by its period. This separation of scales lets us keep even the upper slope at the critical value.
+
+The proof of Theorem~\ref{th:main} uses a different observation. Take a tree of choices and record just one split per coordinate. Any $k$ coordinates see exactly $k+1$ patterns, regardless of where the splits were placed. We exhibit a binary coding in which these projection counts determine every value of $p(n)$.
+
+\subsection*{Background}
+
+The unrestricted \(\Pi^1_1\)-completeness of \(\omega\)-stability is recorded by Andrews \cite[slide 27]{andrews}. Peretyat'kin's finite-signature construction connects \(\omega\)-stability with superatomicity of a tree and controls the existence and computability of prime models \cite[Theorem 4.3]{peretyatkin}. That theorem takes a rich signature, as defined there. The reduct \(\{S,P\}\) here has one unary function and one unary predicate, and the interpretation of \(S\) in the prime presentations is fixed. Laskowski's work explains weak minimality in the broader setting of mutually algebraic structures \cite{laskowski}. In symbolic dynamics, Cenzer, Dashti, Toska and Wyman study the effective content of Cantor--Bendixson ranks \cite{cenzer}. Pavlov and Vanier bound the number of nonrecurrent orbits at linear complexity and use sparse encodings to realize Turing spectra at slow superlinear growth \cite[Lemma 3.3 and Theorem 4.7]{pv}. Donoso, Durand, Maass and Petite \cite[Theorem 5.5]{ddmp} obtain finite topological rank for an infinite minimal subshift with finite lower limit of the first difference. Their return words at special vertices motivate the diagrams here. We need to include systems with infinitely many isolated periodic orbits and points whose past and future spend all sufficiently late times in different components.
 
 \section{Unary definable sets and their ranks}
 
@@ -61,14 +97,14 @@ The unrestricted \(\Pi^1_1\)-completeness of \(\omega\)-stability is recorded by
 \(T_X\) is complete and eliminates quantifiers in the inverse-expanded language, effectively relative to \(\Lang(X)\). For every parameter set \(A\), the space of one-types, as a set, is the disjoint union of the named elements of \(\orb(A)=\{S^i a:a\in A,\ i\in\Z\}\) and one nonalgebraic type for each \(y\in X\). Consequently \(T_X\) is \(\omega\)-stable exactly when \(X\) is countable.
 \end{proposition}
 \begin{proof}
-For consistency, take countably many copies of the integer orbit colored by each member of a countable dense subset of \(X\). Every allowed word occurs infinitely often. To eliminate \(\exists z\), put the quantifier-free matrix in disjunctive normal form. In a conjunction, an equality between an iterate of \(z\) and an iterate of another variable determines \(z\) and permits substitution. Equalities between two iterates of \(z\) are decided by freeness. Without a determining equality, the constraints on \(z\) consist of a finite partial color word and finitely many excluded sites. Test the word by filling in its gaps in a finite interval and consulting \(\Lang(X)\). Every permitted word has infinitely many witnesses and hence survives all the exclusions. The other literals are conditions on the remaining variables. This eliminates one quantifier and decides sentences by induction.
+For consistency, take countably many copies of the integer orbit colored by each member of a countable dense subset of \(X\). Every allowed word occurs infinitely often. To eliminate \(\exists z\), put the quantifier-free matrix in disjunctive normal form. In a conjunction, an equality between an iterate of \(z\) and an iterate of another variable determines \(z\) and permits substitution. Equalities between two iterates of \(z\) are decided by freeness. Without a determining equality, the constraints on \(z\) consist of a finite partial color word and finitely many excluded sites. Test the word by filling in its gaps in a finite interval and consulting \(\Lang(X)\). Every permitted word has infinitely many witnesses and hence survives all the exclusions. The other literals are conditions on the remaining variables. This eliminates one quantifier and decides sentences by induction. In the other direction the sentence asserting that a specified word occurs recovers its language membership from the theory.
 
 A type naming no element of \(\orb(A)\) now specifies precisely its colors at all integer offsets. Every such \(y\in X\) is consistent with all orbit exclusions, by the same finite-witness argument and compactness. Distinct sequences differ at a named offset. Conversely, the color sequence of a realization lies in \(X\) by closedness. In particular \(\operatorname{acl}(A)=\orb(A)\), since each site there is definable and a finite formula outside it has infinitely many realizations.
 \end{proof}
 
-The type count gives stability in every infinite cardinal at least \(2^{\aleph_0}\). To see the rank-one assertion directly, fix a nonalgebraic type of color \(y\). Over any larger parameter set it has a unique nonalgebraic extension, given by avoiding the new named sites. Over all monster-model parameters the resulting global type is invariant under every automorphism fixing the base: its color is parameter-free and all named sites are excluded. No formula in it divides over the base, since all copies along a base-indiscernible sequence belong to the same consistent type. Completeness of the global type also excludes forking, a finite disjunction of dividing formulas. Thus every forking extension is algebraic. Nonalgebraicity gives \(U\)-rank at least one, so the rank is exactly one.
+The type count gives stability in every infinite cardinal at least \(2^{\aleph_0}\). To compute the $U$-rank directly, fix a nonalgebraic type of color \(y\). Over any larger parameter set it has a unique nonalgebraic extension, given by avoiding the new named sites. Over all monster-model parameters the resulting global type is invariant under every automorphism fixing the base: its color is parameter-free and all named sites are excluded. No formula in it divides over the base, since all copies along a base-indiscernible sequence belong to the same consistent type. Completeness of the global type also excludes forking, a finite disjunction of dividing formulas. Thus every forking extension is algebraic. Nonalgebraicity gives \(U\)-rank at least one, so the rank is exactly one.
 
-There is a separate rank that measures the splitting visible in the colors. For clopen \(V\subseteq X\) write \(D_V\) for the sites whose color sequences lie in \(V\). A clopen set is a finite union of cylinders and gives a parameter-free formula. In a sufficiently saturated model, every unary definable set differs from a unique \(D_V\) by a finite set, by quantifier elimination and infinite realization of each nonempty clopen. For a compact space \(K\), let \(K^{(0)}=K\), let \(K^{(\alpha+1)}\) be the nonisolated points of \(K^{(\alpha)}\), and intersect at limit ordinals.
+There is a separate rank that measures the splitting visible in the colors. For clopen \(V\subseteq X\) write \(D_V\) for the sites whose color sequences lie in \(V\). A clopen set is a finite union of cylinders and gives a parameter-free formula. In a sufficiently saturated model, every unary definable set differs from a unique \(D_V\) by a finite set, by quantifier elimination and infinite realization of each nonempty clopen. For a compact space \(K\), let \(K^{(0)}=K\), let \(K^{(\alpha+1)}\) be the nonisolated points of \(K^{(\alpha)}\), and intersect at limit ordinals. The Cantor--Bendixson height of a countable compact metric space is the first ordinal at which the derivative is empty. At finite height the next proposition identifies this number with the Morley rank of the full sort.
 
 \begin{proposition}\label{prop:rank}
 If \(D\) differs from \(D_V\) by a finite set, then
@@ -85,28 +121,538 @@ At \(\alpha=0\) the assertion is infinitude. At a successor, Morley rank asks fo
 
 For example, take all binary sequences having at most one \(1\). There are \(n+1\) words of length \(n\). The first derivative is the all-zero point, and the second is empty. Thus \(x=x\) has Morley rank two and degree one, while each nonalgebraic one-type has \(U\)-rank one.
 
-\section{Orbits and an isolation certificate}
+\section{Private words and the first difference}\label{sec:private}
 
-\begin{lemma}\label{lem:finite}
-Suppose \(X\) is a countable subshift and \(p_X(n)\le bn\) for infinitely many \(n\), with \(b\) a positive integer. If \(m\) is the number of aperiodic shift orbits, then \(m\le b\), \(X'\) has at most \(3m\) shift orbits, and \(X^{(3m+1)}=\varnothing\).
+Call a point recurrent if each of its finite words occurs infinitely often in it, counting positions on the whole line. A nonrecurrent point has a word that occurs just once. Enlarge a word with a finite nonempty set of occurrences until the block includes all those occurrences, and any repetition of the larger block would translate the finite set into itself.
+
+The order-$n$ word graph has the allowed $n$-words as vertices. A word of length $n+1$ gives an edge from its prefix to its suffix of length $n$. Its \emph{excess}, the number of edges minus the number of vertices, is $d(n)$. Every vertex has positive indegree and outdegree.
+
+\begin{lemma}\label{lem:private}
+If $X$ contains $r$ different orbits of nonrecurrent points, then $d(n)\ge r$ for every sufficiently large $n$.
 \end{lemma}
 \begin{proof}
-For an aperiodic point \(x\), its orbit closure is countable and compact, so it has an isolated point. The orbit is dense there and must contain that point. Translating its isolating cylinder gives a centered block of \(x\) occurring at exactly one site in \(x\). Such points are nonrecurrent. The bound on their orbits follows from Pavlov and Vanier \cite[Lemma 3.3]{pv} with weak-linear index \(b+1\). We give a direct count that will also be used in the formal proof.
+Take representatives $x_1,\ldots,x_r$. Each is isolated in its own orbit closure, since a cylinder given by a uniquely occurring word meets the dense orbit just once. Two such closures can be equal only for the same orbit. Order the representatives so that a proper subclosure comes first. Then $x_i$ lies outside the finite union of the earlier orbit closures. Enlarge its private word around the origin so that this cylinder avoids that union. For all sufficiently large $n$ each orbit now supplies a vertex visited exactly once and absent from all earlier walks.
 
-Take representatives \(x_1,\ldots,x_r\) of finitely many distinct aperiodic orbits. A common radius \(K\) may be chosen so that a match of the central radius-\(K\) block of \(x_i\) at position \(t\) of \(x_j\), together with the reverse match at position \(-t\), forces \(i=j\) and \(t=0\). To see this, first use a radius isolating each central block within its own orbit. For a fixed pair admitting both matches, fix one such displacement at this radius. At every sufficiently large radius the central block of \(x_i\) includes the copy of the isolating block of \(x_j\) at this fixed reverse displacement. Its occurrence in \(x_j\) then forces the new displacement to equal the fixed one. Matches at unbounded radii would give equality up to translation. Taking the maximum over the finitely many pairs gives \(K\).
-
-For \(n>2K\), place each center in each of the \(n-2K\) interior positions of a length-\(n\) block. Equality of two resulting words would give both matches with the difference of the two positions as displacement. Thus \(r(n-2K)\le p_X(n)\). Letting \(n\) run through the assumed subsequence gives \(r\le b\).
-
-Consider a nonisolated periodic point \(x\) of period \(q\). Choose points \(x_i\ne x\) agreeing with \(x\) on \([-i,i]\). Pass to a subsequence with a disagreement always on the same side, say the right, and translate each point to its first disagreement \(r_i>i\) on that side. Pass to a subsequence with \(r_i\bmod q\) fixed and with the translates convergent. Their limit agrees with a fixed translate of \(x\) throughout the negative half-line and differs at zero. It is aperiodic, since two periodic points that agree on a half-line agree everywhere. A left-side disagreement gives the opposite half-line. Each aperiodic orbit has at most one eventual periodic orbit on each side. Thus at most \(2m\) periodic orbits meet \(X'\). Together with the at most \(m\) aperiodic orbits this proves the orbit bound for \(X'\).
-
-Any nonempty countable compact metric space contains an isolated point. Derivatives of a subshift are shift-invariant, so at every nonempty stage at least one entire orbit disappears. After the first derivative at most \(3m\) stages remain.
+Add the walks in this order. A disjoint walk contributes positive excess, since a finite graph of zero excess with all degrees positive consists of cycles. If the walk meets the old graph, some edge goes from an old vertex to a new one or conversely. In the first case sum outdegrees minus one, and in the second sum indegrees minus one. The new vertices contribute nonnegatively and at least one old vertex gains a unit. Finally enlarging the union to the whole word graph cannot decrease the excess.
 \end{proof}
 
-\begin{proposition}\label{prop:list}
-For a binary subshift the following finite certificate exists exactly when \(X'\) has finitely many orbits. Start with \(Y=X'\). At each step specify a cylinder meeting \(Y\) in at most one point and remove all shifts of that cylinder from \(Y\). Require the final residue to be empty. Under the hypothesis of Lemma~\ref{lem:finite} on word counts, existence of a certificate is equivalent to countability.
+\begin{proposition}\label{lem:finite}
+Suppose $X$ is countable and $\liminf d(n)\le b$. If $m$ is the number of aperiodic orbits, then $m\le b$, the derivative $X'$ contains at most $2m$ periodic orbits and
+\[
+                         X^{(m+2)}=\varnothing .
+\]
+If $X$ has only finitely many periodic orbits, then $X^{(m+1)}=\varnothing$.
 \end{proposition}
 \begin{proof}
-Every residue is compact and invariant. When it is nonempty and has only finitely many orbits, it is countable and has an isolated point. An isolating cylinder removes one orbit. Conversely, each step of a successful list removes at most one orbit. The isolated points of \(X\) form a countable set since the space has a countable basis. The last assertion now follows from Lemma~\ref{lem:finite}.
+The orbit closure of any point is a nonempty countable compact metric space. It has an isolated point, which belongs to the dense orbit. By translation each point in that orbit is isolated relative to the closure. For an aperiodic orbit this gives a private word, so Lemma~\ref{lem:private} bounds $m$.
+
+Consider a nonisolated periodic point \(x\) of period \(q\). Choose points \(x_i\ne x\) agreeing with \(x\) on \([-i,i]\). Pass to a subsequence with a disagreement always on the same side, say the right, and translate each point to its first disagreement \(r_i>i\) on that side. Pass to a subsequence with \(r_i\bmod q\) fixed and with the translates convergent. Their limit agrees with a fixed translate of \(x\) throughout the negative half-line and differs at zero. It is aperiodic, since two periodic points that agree on a half-line agree everywhere. A left-side disagreement gives the opposite half-line. Each aperiodic orbit has at most one eventual periodic orbit on each side. Thus at most \(2m\) periodic orbits meet \(X'\).
+
+In a closed invariant set consisting of finitely many orbits, choose an aperiodic one with maximal closure, if any. Its representative is outside every other orbit closure since the other aperiodic closures are distinct and no periodic orbit contains it. Shrinking its private cylinder to avoid these finitely many closures isolates it. At each derivative step we therefore lose at least one aperiodic orbit until only a finite set is left. Starting with $X'$ gives the first assertion. With finitely many periodic orbits we may start at $X$.
+\end{proof}
+
+\subsection*{What the upper slope sees}
+
+The extra derivative step in Proposition~\ref{lem:finite} is expensive. Periodic approximants are cheap at lengths much greater than their periods. At lengths close to twice the distance between two visits to a suitable cylinder, they cost an additional half unit of slope.
+
+For a concrete example, add to the tapes with at most one $1$ the periodic orbits of $10^{q-1}$ for $q=2^{2^j}$, $j\ge1$. A word with at least two ones determines its period from their spacing. Each period $q$ contributes $\min\{q,(n-q)_+\}$ such words, by varying the position of the first one. With $t_+=\max(t,0)$,
+\[
+                   p(n)=n+1+\sum_q\min\{q,(n-q)_+\}.
+\]
+At $n=2q$ a single period costs $n/2$, with all earlier periods contributing a further unbounded but sublinear amount. The height has gone from two to three. The next argument finds the same cost without assuming an explicit form for the periods.
+
+\begin{lemma}\label{lem:adding}
+Let $Y\subseteq X$ be a closed invariant subset, possibly empty. If $r$ nonrecurrent orbits lie outside $Y$, then
+\[
+                        p_X(n)\ge p_Y(n)+rn-O(1).
+\]
+\end{lemma}
+\begin{proof}
+Order the $r$ orbits as in Lemma~\ref{lem:private}. Choose the private word $w$ on each also to avoid $Y$. The $n-|w|+1$ positions of $w$ give distinct words since it occurs once on this orbit. None belong to $Y$ or to any earlier orbit.
+\end{proof}
+
+\begin{theorem}\label{th:half}
+Let $X$ be countable with exactly $m<\infty$ aperiodic orbits.
+\begin{enumerate}
+\item If $X$ contains infinitely many periodic orbits, then
+\[
+                  \limsup_{n\to\infty}
+             \big(p(n)-(m+\tfrac12)n\big)=+\infty .
+\]
+\item If $X'$ contains an aperiodic point, then
+\[
+                        p(n)-mn\longrightarrow+\infty .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $Z$ be the closure of the periodic points and $K=Z'$. All the aperiodic points of $Z$ lie in $K$. The argument with the first disagreement in Proposition~\ref{lem:finite} shows that $K$ has only finitely many orbits. That argument uses just the bound on the number of aperiodic orbits.
+
+Assume first that there are infinitely many periodic orbits. Then $K$ is nonempty and contains an aperiodic point. Indeed any nonisolated periodic point produces an aperiodic limit of translates by the same first-disagreement argument. Write $r$ for the number of aperiodic orbits in $K$. Choose an aperiodic point isolated in $K$ by taking an orbit of maximal closure. Fix a word $w$ whose cylinder isolates this point there. Each tape in $K$ has at most one occurrence of $w$.
+
+Take a sequence of distinct periodic orbits approaching this point. For each, let $g$ be the smallest distance between consecutive occurrences of $w$ on a representative. These distances tend to infinity. Otherwise a limit after translation would belong to $K$ and contain two occurrences.
+
+For $n=2g+|w|$, take the windows in which the first member of a closest pair starts at offsets $0,\ldots,g-1$. These $g$ words are distinct, since their first occurrence of $w$ is at the specified offset. All are absent from $K$. Further, they are absent from any prescribed finite collection of periodic orbits as soon as $g$ exceeds all its periods. On such an orbit there would be an intermediate occurrence.
+
+Choose $M$ distinct periodic points of $Z$ outside $K$. At all sufficiently large lengths their words starting at zero distinguish these points from one another and from $K$. Indeed if a periodic right tail occurs in $K$, translating by multiples of its period and passing to the limit puts the whole periodic point in $K$. Applying Lemma~\ref{lem:adding} first inside $K$ and then from $Z$ to $X$ gives
+\[
+                 p_X(n)\ge mn-O(1)+M+g .
+\]
+
+The constant is independent of $M$. Since $g=(n-|w|)/2$, this proves the first assertion. Omitting the closest pairs gives the second at all sufficiently large lengths in this case.
+
+It remains to handle finitely many periodic orbits. Suppose $X'$ contains an aperiodic point $y$ isolated in $X'$, again available by maximality. Since $X$ has finitely many orbits, $y$ is approached by translates of a single point $x$ outside $X'$. Up to reversal we can take the translation offsets tending to positive infinity. The right tail of $x$ is therefore not eventually periodic. Let $v$ isolate $y$ in $X'$ and $u$ isolate $x$ in $X$.
+
+Start $M$ windows at distinct sites to the right of the unique occurrence of $u$ in $x$. At all large lengths they are distinct by aperiodicity of the tail, and each contains $v$ at least twice. Thus they are absent from $X'$.
+
+They also differ from the $n-|u|+1$ words containing $u$. Add the orbit of $x$ to $X'$, then apply Lemma~\ref{lem:adding} to the remaining aperiodic orbits. Together with the lower bound for $X'$ this gives $p_X(n)\ge mn+M-O(1)$, with a constant independent of $M$.
+\end{proof}
+
+Ormes and Pavlov obtain the sharp coefficient $3/2$ for a single sequence which is neither uniformly recurrent nor eventually periodic on both sides \cite[Theorems 1.2 and 1.3]{op}. Here the cost of $1/2$ is added to the number of aperiodic orbits. Already for $m=1$ it can arise in a system where every tape is periodic on both tails. The extra words come from comparing different periodic orbits.
+
+\begin{proposition}\label{prop:ranksharp}
+Fix $m\ge1$. For either value of $\varepsilon\in\{0,1\}$ there is a countable binary subshift with exactly $m$ aperiodic orbits, Cantor--Bendixson height $m+1+\varepsilon$ and
+\[
+       \liminf d(n)=\liminf p(n)/n=m,\qquad
+       \limsup p(n)/n=m+\varepsilon/2 .
+\]
+There is one periodic orbit for $\varepsilon=0$ and there are infinitely many for $\varepsilon=1$. Given any nondecreasing unbounded $h:\N\to\N$, we can arrange
+\[
+                   p(n)\le(m+\varepsilon/2)n+h(n)
+             \quad\text{for all sufficiently large }n.
+\]
+At this height the Morley degree of $x=x$ can be any prescribed positive integer.
+\end{proposition}
+
+\begin{proof}
+Start with $U_j^0=1$ for $1\le j\le m$. At stages $s=1,2,\ldots$ cycle through $j=1,\ldots,m$. At $j=1$ keep every word unchanged and record the periodic orbit with displayed period
+\[
+                        U_m^{s-1}0^{G_s}.
+\]
+At $j>1$ change just one word, setting
+\[
+                     U_j^s=U_j^{s-1}0^{G_s}U_{j-1}^{s-1}.
+\]
+In particular $U_1^s=1$ throughout. Let $B_s$ be one plus the sum of the old word lengths and all previously recorded period lengths. Choose the positive gaps strictly increasing with
+\[
+                   G_s\ge s^2 B_s,\qquad h(G_s)\ge 3B_s .
+\]
+
+Let $x_j$ have these nested prefixes to the right starting at site zero, and zeros at all negative sites. Put $Y_j=\overline{\orb(x_j)}$ and $Y_0=\{0^{\Z}\}$. The accumulation set of the translates of $x_j$ at unbounded offsets is exactly $Y_{j-1}$. This holds directly for $j=1$. For $j>1$, the starts of the appended copies converge after recentering to $x_{j-1}$. For the reverse inclusion in this description, read a fixed window far to the right. It meets at most one of the appended words in a nonzero letter. That copy is a prefix of $x_{j-1}$, whose left padding is zero and whose next letters after this prefix form an arbitrarily long zero run, or are all zero. The window therefore occurs in $x_{j-1}$. Far to the left it is zero.
+
+Inductively these orbits are distinct. If $x_j$ belonged to an earlier orbit, its accumulation set would be a proper subset of $Y_{j-1}$. Each $x_j$ is aperiodic since it has a first $1$. Thus $Y_j'=Y_{j-1}$ and $Y_m$ has height $m+1$. Take $Y_m$ for $\varepsilon=0$.
+
+For $\varepsilon=1$ take the closure $Z_m$ of the union of the recorded orbits. Their limits at unbounded stages form exactly $Y_m$. Centering at the first letter gives $x_m$, and each fixed window in a sufficiently late period occurs in $x_m$ by the same padding argument. These periodic orbits are distinct since their maximal zero gaps strictly increase. Hence $Z_m'=Y_m$.
+
+We count at every length. For $G_s\le n<G_{s+1}$, the limiting words and the later periods use only the current $m$ pieces $U_j^s$ with zero padding at this scale. A later gap is too long for a window to meet nonzero letters on both sides.
+
+An unchanged padded word contributes at most $n+|U_j^{s-1}|-1$ placements meeting its support. For the changed word, use the same bound for placements meeting the old first piece. The remaining ones are already covered by the padded copy of $U_{j-1}^{s-1}$, which was left unchanged. This is the reason for updating just one word at a time. Including the zero word gives $p_{Y_m}(n)\le mn+B_s$.
+
+For $Z_m$ include the old periods, whose lengths were already allowed for in $B_s$. A newly recorded period need only contribute windows crossing the new gap in two nonzero letters. This costs at most
+\[
+           \min\big\{(n-G_s-1)_+,\,G_s+|U_m^{s-1}|\big\}
+                    \le n/2+B_s .
+\]
+
+Here $t_+=\max(t,0)$. The first bound counts starts from which both ends of the gap are visible, and the second counts phases. At $n=G_s$ the cost is zero. The asserted upper bounds follow. Lemma~\ref{lem:private}, summation and Theorem~\ref{th:half} give all the matching lower bounds.
+
+The last nonempty derivative in either example is a singleton. For degree $a\ge2$ use the block code $0\mapsto10^{a-1}$, $1\mapsto110^{a-2}$ and include all $a$ phases. Only the initial residue class is all ones, since every source configuration contains a zero. The phases are disjoint clopen copies, so derivatives are taken separately. Each old shift orbit gives one shift orbit. Proposition~\ref{prop:rank} gives the degree.
+
+The coded complexity is at most $a\,p(\lceil n/a\rceil+1)$. This preserves the upper slope, and taking $n=a(G_s-1)$ preserves the lower slope, with the lower estimates applied again to the coded shift. To preserve the required additive bound, begin with $\lfloor h(k)/(2a)\rfloor$ at length $k$ in the uncoded construction. Eventually $\lceil n/a\rceil+1\le n$, and half the allowance absorbs the constant from rounding.
+\end{proof}
+
+\begin{corollary}\label{cor:upperrank}
+For countable subshifts with upper slope at most $c\ge1$, put $b=\lfloor c\rfloor$. The maximum height is
+\[
+ \begin{cases}
+ b+1 &\text{if } b\le c<b+\tfrac12,\\
+ b+2 &\text{if } b+\tfrac12\le c<b+1 .
+ \end{cases}
+\]
+
+At $c=b+\tfrac12$ the stronger condition $p(n)\le cn+O(1)$ reduces the maximum to $b+1$.
+\end{corollary}
+\begin{proof}
+The number $m$ of aperiodic orbits is at most $b$. With $m<b$ or finitely many periodic orbits the height is at most $b+1$ by Proposition~\ref{lem:finite}. The remaining case needs unbounded excess over $(b+\tfrac12)n$ by Theorem~\ref{th:half}. Proposition~\ref{prop:ranksharp} supplies the examples.
+\end{proof}
+
+\section{Return paths inside a component}\label{sec:thin}
+
+Fix strictly increasing lengths $n_0,n_1,\ldots$ with $d(n_i)\le b$. A transient edge of the word graph can join two very different recurrent parts. If we simply delete it, we may lose entire configurations. Lemma~\ref{lem:private} tells us exactly why we can afford to do so for the countability question.
+
+At length $n$ take the strongly connected components of the word graph. Inside each component keep only its internal edges. Mark the vertices with at least two internal outgoing edges. Discard components without marks. From each mark, follow each of its outgoing internal edges and then the unique internal continuation until reaching a mark again. This takes finitely many steps. Otherwise the path would enter a cycle with no exit towards the marks. Replace each such walk by one edge, retaining its initial letter choice as a label. Loops and parallel edges are allowed. Denote the resulting graph by $G_n$.
+
+Every remaining component is strongly connected. Each vertex has outdegree at least two. Consequently
+\[
+         |V(G_n)|\le |E(G_n)|-|V(G_n)|\le d(n),\qquad
+         |E(G_n)|\le 2d(n).
+\]
+For the middle inequality, sum the excess of internal outdegree over one at the marked vertices. A mark has at least as many continuations in the original graph.
+
+If $m>n$, taking suffixes of vertices projects a length-$m$ graph walk to a length-$n$ walk with the same appended letters. Strong connectivity puts the projected component inside a single component. Two distinct internal choices at a marked vertex project to distinct internal choices. Thus marks project to marks. Project the walk underlying an edge of $G_m$ and subdivide at all the marks of $G_n$. This sends each edge to a nonempty path between the prescribed endpoint images and preserves the initial label. Subdivision is compatible with composition: an intermediate subdivision only inserts cuts that will still be present at the final level.
+
+Use one vertex in level $i$ of a diagram for every edge of $G_{n_i}$. Each individual occurrence of a lower edge in the path of the next higher edge gives a separate arrow upwards. To start a path from the root, choose any level-zero edge and one of the positions in its underlying walk. A walk of $a$ steps has offsets $0,\ldots,a-1$, so the ending mark belongs to the next walk.
+
+\begin{lemma}\label{lem:address}
+The diagram has uncountably many infinite paths exactly when $X$ is uncountable.
+\end{lemma}
+\begin{proof}
+A level-$i$ vertex in a word graph will be read at the site where its $n_i$-word ends. The root offset and any finite sequence of arrows put the origin at a particular offset inside the top walk. For an occurrence in a subdivision one adds the number of original steps preceding the occurrence.
+
+The whole walk at one level need not occur in $X$. Use instead the compact space of tapes whose length-$(n_i+1)$ words are all allowed and whose walk stays in the indicated component. Within this space impose the finite walk at its prescribed offset. The resulting closed set is nonempty by strong connectivity, since the walk extends in both directions within the component. Along a path these sets are nested by projection. A tape in the intersection belongs to $X$, as it passes the word tests at unbounded lengths. It has at most one address: its word at the origin fixes the component, the last mark at or before the origin fixes the offset, and the next letter at this mark fixes the edge. Each upper offset lies in exactly one piece of the subdivision.
+
+Conversely, every recurrent aperiodic tape has an address. At each length every edge it traverses occurs at least twice and consequently lies on a cycle. Its entire walk stays in a single component. A component without internal branching would force the tape to be periodic. Within the component the marks have bounded gaps, giving the required offsets at every level. The remaining tapes form a countable set by periodicity or Lemma~\ref{lem:private}.
+\end{proof}
+
+\subsection*{Finite return data}
+
+Use graphs on numbered sets with outgoing labels distinct at each vertex, all outdegrees at least two and total excess at most $b$. We consider disjoint unions of strongly connected graphs, including the empty union. There are only finitely many such objects over $A$. A map sends vertices to vertices and each edge to a nonempty directed path between the images of its endpoints, with the same initial label.
+
+Record the vertex function and the incidence matrix $M$. Rows index target edges and columns index source edges. Entry $M_{ij}$ counts occurrences of $i$ in the path assigned to $j$, with all counts capped at two. We call the resulting pair a morphism. Compose by composing the functions and multiplying the matrices in the same order, capping again. This is well defined because capping commutes with addition and multiplication followed by capping. We have a finite category with an effective multiplication table. Indeed, given the vertex function, one can enumerate all possible columns separately. Start with the prescribed first edge and search the finite set of pairs consisting of the current vertex and the capped vector of counts. Record the vectors at the prescribed terminal vertex.
+
+A morphism from a graph to itself is \emph{idempotent} if its square equals itself. A diagonal position of positive weight will be called a returning edge. Call an idempotent \emph{thin} if all diagonal entries are at most one, and \emph{thick} otherwise.
+
+\begin{lemma}\label{lem:ramsey}
+There is an infinite subsequence of levels on which every interval has the same morphism $F$. For any such subsequence $F$ is idempotent, and the diagram has uncountably many paths exactly when $F$ is thick.
+\end{lemma}
+\begin{proof}
+Color a pair of levels by its composite morphism, including the source and target objects. Infinite Ramsey gives the subsequence, and composition gives idempotence. Entries of the matrix count diagram paths across an interval up to multiplicity two. A doubled diagonal gives two independent options on every successive interval, and the first selected label is reachable from the root by repeated subdivision.
+
+For a thin idempotent the support relation is transitive and has no cycle on distinct edges. Indeed, a return through a different edge would give a positive diagonal by transitivity and then two returns in the square, one through that different edge and one through itself. Thus every infinite path is eventually constant on the selected levels. From then on even the intermediate arrows are uniquely determined. There are just countably many choices of a finite prefix.
+\end{proof}
+
+\section{The cost of an intervening double return}\label{sec:descent}
+
+Write $F\preceq E$ when $F=X E Y$ for some composable morphisms. This means that a block of type $E$ can occur as a factor of a block of type $F$ in the finite category. For a thin idempotent $E$, let
+\[
+  r(E)=\#\{\text{returning edges}\},\quad
+  m(E)=\#\{\text{fixed vertices}\},\quad
+  q(E)=r(E)-m(E).
+\]
+The subtraction pays for changing the vertex map. On a fixed component, if three fixed vertices coalesce into one, two dimensions of edge chains can be lost just because their boundaries have been identified. To detect a double return we must find a loss on top of that.
+
+\begin{theorem}\label{th:cost}
+For thin idempotents on nonempty graphs,
+\[
+    1\le q(E)\le b,\qquad F\preceq E\ \Longrightarrow\ q(F)\le q(E).
+\]
+If $F\preceq U\preceq E$ with $U$ a thick idempotent, then $q(F)<q(E)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Putting the maps on one graph.}
+Suppose $F=XEY$ with $E,F$ idempotent of either kind. Put
+\[
+ A=FXE,\quad B=EYF,\quad \widetilde F=BA .
+\]
+
+Then $AB=F$, $BA$ is idempotent and $E\widetilde F=\widetilde F E=\widetilde F$. Each of $F,\widetilde F$ factors through the other. In particular their vertex functions have the same image size, which counts fixed vertices. To compare their diagonals, each return at $i$ in $AB$ uses some $j$ with $A_{ij}B_{ji}>0$. If the return at $i$ has weight two, then $BFA=BA$ has weight two at $j$. The converse follows by interchanging the maps. In the thin case the correspondence is a bijection because the intermediate index on each side is unique. Hence the replacement preserves the kind of the idempotent and, in the thin case, $q$.
+
+Apply the replacement successively down the chain. We may assume that all maps have the same object and that every lower term absorbs every higher one under multiplication on either side. The latter property is transitive.
+
+\emph{Components.}
+An idempotent induces an idempotent map on the strongly connected components. Only fixed components contribute to $q$. Each fixed component contains a fixed vertex, and every outgoing edge at such a vertex returns by preservation of the initial label. Thus each fixed component contributes at least one. A fixed component of a lower term is fixed by all higher terms.
+
+\emph{Counting independent vectors.}
+Work on one component fixed by $F$, and use the same letters for the restrictions and their capped matrices. Write $e,f$ for the vertex functions of $E,F$. Choose realizing paths, with ordinary nonnegative integer matrices $P,Q$ for $E,F$. On the rational edge space define the boundary by
+\[
+                 \partial [v\to w]=[w]-[v].
+\]
+A telescoping sum gives $\partial P=e_*\partial$ and $\partial Q=f_*\partial$ for the linear maps induced on vertices.
+
+Take $N$ at least the number of edges in this component. Then
+\[
+                       \operatorname{rank}P^N=r(E).
+\]
+Indeed, the support argument in Lemma~\ref{lem:ramsey} puts $P$ in triangular form with $r(E)$ ones on its diagonal and all other diagonal entries zero. At exponent $N$ the generalized zero space has vanished from the image. Equivalently, the rank is the total algebraic multiplicity of the nonzero eigenvalues.
+
+Let $L$ consist of the returning edges of $F$. We exhibit the following independent vectors in the image of $P^N$.
+\begin{enumerate}
+\item Use the columns indexed by $L$ in $H=P^N Q$. Its capped matrix is $F$, so the restriction to $L$ in both rows and columns is unit triangular in a suitable order. All their boundaries are supported on the fixed vertices of $f$, since $ef=f$.
+
+\item Choose $v_0$ with $f(v_0)=v_0$. For each vertex $v$ fixed by $e$ and lost by $f$, take the edge-count vector of a path from $v_0$ to $v$ and apply $P^N$. The boundary is $[v]-[v_0]$. The coordinates at the lost vertices give an identity matrix, so these vectors are independent modulo the first set.
+\end{enumerate}
+Thus
+\[
+                   r(E)\ge r(F)+m(E)-m(F).
+\]
+This proves monotonicity after summing, strictly if $F$ loses any fixed component of $E$. Taking the identity on the original graph as the upper term proves $q(E)\le b$, since its value is precisely the excess.
+
+\emph{The extra circulation.}
+Suppose $U$ intervenes and no fixed component has been lost. Work on a component with $U_{aa}=2$. We first move the doubled return to an edge $c$ returning for $E$. In $U=UE^NU$ choose a contributing route from $a$ to $a$. The $N$ steps through $E$ repeat a label $c$. By idempotence $E_{cc}>0$. By absorption $U_{ac},U_{ca}>0$. Using $U^3=U$ with the doubled return at $a$ in the middle gives $U_{cc}=2$.
+
+In the path assigned to $c$ by a realization of $U$, start at the first occurrence of $c$ and stop just before the next. Its edge-count vector $z$ has zero boundary and $z_c>0$. Put $w=P^Nz$. Then
+\[
+      \partial w=0,\qquad w_c>0,\qquad
+      \operatorname{supp}w\subseteq\{i: U_{ic}>0\}.
+\]
+Here $P^N$ has positive diagonal at $c$, and the support inclusion uses $E^NU=U$.
+
+It remains to exclude cancellation by the first set of columns. Write
+\[
+                     D=\{d\in L:F_{cd}>0\}.
+\]
+For $d\in D$ we have $U_{dc}=0$, since otherwise $F=U^2F$ would have a doubled diagonal at $d$, using $U_{cc}=2$. Hence $w$ is zero on $D$. The submatrix $H[D,L\setminus D]$ vanishes by transitivity of the support of $F$. Since $H[D,D]$ is invertible, any representation of $w$ using columns indexed by $L$ must have all coefficients on $D$ zero. But the remaining columns vanish in row $c$. This contradicts $w_c>0$. The second set of vectors cannot help, by the boundary coordinates. We have gained one independent vector, proving strict descent.
+\end{proof}
+
+\subsection*{Why three changes really can occur}
+
+Here is the smallest example in which a double return can disappear. Use vertices $v,w$, with the displayed edges labeled by their column numbers:
+\[
+ \begin{array}{c|cc}
+       &0&1\\ \hline
+    v & a:v\to v& b:v\to w\\
+    w & c:w\to v& d:w\to v
+ \end{array}
+\]
+In addition to the identity $I$, take these path maps:
+\[
+ \begin{array}{c|c|cccc}
+ & (v,w)\text{ sent to} & a&b&c&d\\ \hline
+ U &(v,w)&a&b&c&dbdbd\\
+ F &(v,v)&a&bcaa&a&bcaabc\\
+ H &(v,v)&aa&bcbcaa&aa&bcbcaa
+ \end{array}
+\]
+After capping, each row is idempotent and absorbs the preceding row on either side. For instance, substituting $F$ in $dbdbd$ yields three copies of $F(d)$ separated by copies of $F(b)$. Its counts capped at two agree with $F(d)$. No image of $F$ uses $d$. We get
+\[
+ H\preceq F\preceq U\preceq I .
+\]
+Reading from right to left gives thin, thick, thin, thick. The return $d$ doubles and disappears. Of the two units lost from $r$ between $I$ and $F$, one pays for the identification of $v$ and $w$. The other is the genuine drop from $q(I)=2$ to $q(F)=1$.
+
+\subsection*{Reading the answer from a sequence of finite tests}
+
+For any idempotent $F$ on a nonempty graph let $\lambda(F)$ be the maximum number of changes between thin and thick along a descending chain for $\preceq$, starting at an identity and ending at $F$. A chain starts thin. Each thin--thick--thin passage costs at least one unit of $q$, so
+\[
+                 0\le\lambda(F)\le 2b-1.
+\]
+Its parity is odd exactly for a thick $F$. The table is computable by enumerating chains with equal-kind stretches shortened by transitivity. Cases involving the empty graph are separate. There is no morphism from a nonempty graph to the empty one, so no nonempty idempotent factors through its identity or conversely. Assign the empty identity value zero. Appending one term to a chain shows that $\lambda$ never decreases on descent.
+
+For each $1\le j\le 2b-1$ ask whether
+\[
+ \text{arbitrarily late intervals have an idempotent morphism $E$
+ with $\lambda(E)\ge j$.}
+\]
+Here both endpoints run over the increasing list of all lengths with $d(n)\le b$. Each test is $\Pi^0_2$, since a pair of endpoints beyond any specified bound can be checked by finite word queries. The tests are nested.
+
+Choose a homogeneous sequence as in Lemma~\ref{lem:ramsey}, with value $F$. Every test up to $\lambda(F)$ succeeds. Conversely, any sufficiently late interval lies inside an interval with homogeneous endpoints, so $F$ factors through its morphism. No larger test can succeed. The largest successful level is therefore $\lambda(F)$, with zero as the default. Lemmas~\ref{lem:address} and \ref{lem:ramsey} give the promised parity. This proves the upper bound in Theorem~\ref{th:bound}.
+
+If only finiteness of the lower limit is promised, use $0''$ to look for a positive integer $b$ with $\forall N\,\exists n\ge N\ d(n)\le b$. The search terminates under the promise. The same oracle answers the finite list of tests for this $b$.
+
+\section{Sharp examples at the upper linear slope}\label{sec:slopes}
+
+There is a tighter version of the construction behind Theorem~\ref{th:bound}. A periodic orbit can preserve a long finite language while ultimately contributing no slope at all. The finite words of an irrational rotation permit just this operation. We give the details because keeping the language decidable and controlling complexity at every length impose different requirements.
+
+For $0<\alpha<1$ take all translates and limits of the sequences
+\[
+ x_{\alpha,t}(j)=\lfloor (j+1)\alpha+t\rfloor-\lfloor j\alpha+t\rfloor ,
+              \qquad 0\le t<1,\quad j\in\Z .
+\]
+Call the resulting subshift $M(\alpha)$. If $\alpha=a/q$ in lowest terms, changing $t$ gives the $q$ rotations of one periodic sequence. Indeed the cut points in $t$ are multiples of $1/q$ and rotation by $a/q$ permutes the $q$ half-open intervals cyclically.
+
+For a fixed length $n$ the first $j$ letters, $1\le j\le n$, sum to $\lfloor j\alpha+t\rfloor$. The distinct cut points
+\[
+                     \{-j\alpha\},\quad 0\le j\le n ,
+\]
+using braces for fractional parts, therefore give distinct words on the consecutive half-open intervals starting there. It follows that $p(n)\le n+1$, with equality away from rationals of denominator at most $n$. Between any two consecutive such rationals, including the endpoints $0,1$ in the list, the cut order and the initial floor values are constant. Thus the words themselves are constant on each open interval. This is the usual Farey subdivision for finite Sturmian words \cite[p.~456]{fj}. For rational sample slopes all the interval computations are exact.
+
+\begin{lemma}\label{lem:slope}
+Let a nested sequence of open intervals in $(0,1)$ eventually avoid each rational and have a unique common point $\alpha$ in the intersection of their closures. The eventual languages at finite lengths define a subshift $Y$ with complexity $n+1$. It is uncountable exactly for irrational $\alpha$. In the rational case it contains a nonrecurrent orbit. Every point of $Y$ has frequency of ones $\alpha$.
+\end{lemma}
+\begin{proof}
+The words of any fixed length stabilize by the subdivision just proved. Choose any slope in each interval. By compactness the limits of sequences with these slopes along subsequences give exactly the subshift with the stabilized language. Indeed, any stabilized word can be placed at zero before taking a limit, and for a prescribed point use increasingly long central words. A window of length $n$ in $Y$ has between $n\alpha-1$ and $n\alpha+1$ ones by telescoping.
+
+For irrational $\alpha$ every finite word of $M(\alpha)$ belongs to the stabilized language. Distinct intercepts give distinct points, by density of the multiples of $\alpha$ modulo one.
+
+Suppose $\alpha=a/q$ in lowest terms. Write a limit as the limit of $x_{\beta_i,t_i}$ with $\beta_i\to\alpha$ and, after passage to a subsequence, $t_i\to t\in[0,1]$. The approximating slopes can be chosen strictly to one side, since the intervals eventually avoid $\alpha$. For $j\alpha+t\notin\Z$ the floor at $j$ stabilizes to $\lfloor j\alpha+t\rfloor$. This rule has just finitely many patterns as $t$ varies, by reduction modulo $q$.
+
+When equality with an integer occurs, it occurs on one residue class. On this class the rounding is controlled, for fixed $j$ and all large $i$, by the sign of
+\[
+                       j(\beta_i-\alpha)+t_i-t.
+\]
+These signs, with zero grouped with the positive side, make at most one transition along the class. A diagonal subsequence gives a limiting choice with this property. There are countably many choices and every resulting tape is $q$-periodic on both tails. Since the complexity is unbounded there must be a tape that is not $q$-periodic. A disagreement at distance $q$ gives a word occurring only finitely often.
+\end{proof}
+
+\begin{lemma}\label{lem:stream}
+Let $1\le k_s\le2s+2$ be a computable stream of integers, $s\ge0$, and put $k=\liminf_s k_s$. Fix $h$ as in Theorem~\ref{th:main}. There is a uniformly decidable binary subshift $X$ with the following properties.
+\begin{enumerate}
+\item If $k<\infty$, then $\liminf d(n)=\liminf p(n)/n=\lceil k/2\rceil$ and $X$ is uncountable exactly when $k$ is odd.
+\item If $k_s\le2b$ throughout, then $p(n)\le bn+h(n)$ for all $n\ge1$ and $\limsup p(n)/n=\limsup_s\lceil k_s/2\rceil$. For $b=1$ we have $p(n)=n+1$ at every length.
+\item If $k=\infty$, then $X$ is countable and $d(n)\to\infty$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+At $s$ maintain a list of $r_s=\lceil k_s/2\rceil$ open intervals with rational endpoints and pairwise disjoint closures. Each place on the list represents one choice of slope in progress. When a place is removed we retain a single periodic orbit with a slope in that interval. A surviving place will represent a limit subshift as in Lemma~\ref{lem:slope}.
+
+Start with one place, having interval $(0,1)$, and $N_{-1}=0$. At stage $s$ apply the following rules in order.
+
+\begin{enumerate}
+\item Before shortening the old list, choose $L_s>N_{s-1}$ so large that different old intervals are at distance greater than $2/L_s$. In each old interval take a smaller open interval with the same left endpoint, avoiding rationals of denominator at most $L_s$. Thus all slopes there give the same $L_s+1$ words of length $L_s$, and these sets are disjoint across the list by the frequency estimate.
+\item Shorten the list to $r_s$ if needed. For each place removed, choose an interior rational slope from the smaller interval and keep its periodic orbit permanently. Let $T_s$ be the sum of the denominators of all the slopes kept permanently so far, counting repetitions.
+
+\item Choose $N_s>L_s$ with $h(N_s)\ge r_s+T_s$ and $N_s>(s+1)(r_s+T_s)$. Refine each surviving interval again by strictly decreasing its right endpoint, avoiding rationals of denominator at most $N_s$.
+\item If the list needs new places, put them all inside the first of these refined intervals. Make the resulting closures disjoint by shortening the first interval while keeping its left endpoint. Give a new place a subinterval strictly inside the parent. If $k_s$ is odd, move the left endpoint of the last place strictly to the right inside its interval. All other surviving places keep their left endpoints.
+\end{enumerate}
+
+All choices are effective since each refinement avoids only finitely many rational numbers. The lengths tend to zero, for instance because the mesh of the multiples of $1/N_s$ tends to zero.
+
+Let $X$ be the closure of the union of the permanently retained periodic orbits and the limit subshifts of the places never subsequently removed. For $n\le N_s$ its words are obtained from the periodic orbits retained through $s$ and one sample slope from each current interval. Each place supplies its entire current language at these lengths, either through the orbit chosen at its eventual removal or through its limit subshift. All later places start inside the current first interval. Closure adds no finite words. This is a decision procedure, even though the question of survival may be undecidable.
+
+The disjointness at $L_s$ gives
+\[
+                 p(L_s)\ge r_{s-1}(L_s+1)
+\]
+with $r_{-1}=1$.
+
+Conversely, for $N_{s-1}<n\le N_s$ one has
+\[
+             p(n)\le r_{s-1}(n+1)+T_{s-1},\qquad T_{-1}=0 .
+\]
+Each place on the old list contributes at most $n+1$, whether removed or retained. Every new place gives the same words at this length as the first. Hence $\limsup p(n)/n=\limsup_s r_s$, and under the common bound we have $p(n)\le bn+h(n)$ even on the initial segment since $h\ge1$. For $b=1$ there is just one surviving place and no removal.
+
+Using the list \emph{after} stage $s$ gives
+\[
+           p(N_s)\le r_s(N_s+1)+T_s.
+\]
+
+Thus $\liminf p(n)/n\le\liminf_s r_s$. Conversely, if the first $r$ places survive forever from some stage on, their limit slopes are distinct. At sufficiently large $n$ the corresponding lists of $n$-words are disjoint. Each limit subshift contributes one unit to $d(n)$, since each has complexity $n+1$. Enlarging the language keeps each of these extra continuations. This gives $d(n)\ge r$, proving the lower bounds by summation, including when the lower limit is infinite.
+
+For a surviving place, infinitely many moves of the left endpoint force the limiting slope to be irrational. Indeed every rational is eventually excluded from the interior, and both endpoints move strictly at arbitrarily late times. With finitely many moves the limit is the rational left endpoint.
+
+Closure adds no further points. In a convergent sequence from infinitely many different places, counted separately at each new creation, the creation stages tend to infinity along a subsequence. At each fixed length the words of a sufficiently late place all belong to the limit language of the first place. This proves the assertion.
+
+If $k=2r-1$ or $k=2r$, precisely the first $r$ places eventually survive, and among these only the last can make infinitely many moves. It does so exactly when $k=2r-1$. If $k=\infty$, every fixed place eventually survives and moves only finitely often. Lemma~\ref{lem:slope} now gives all the countability assertions.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:bound}]
+Use the nested predicates $A_i$ defining the desired set. At stage $s$ let $j_s$ be the largest index signaling progress, and zero if none do. Use the stream
+\[
+                    k_s=\min(2s+2,\,2b-j_s).
+\]
+Insert between successive stages a default value $2b$, truncating the first few values again by the stage bound. The least infinitely frequent value is $2b$ minus the largest true index, again allowing zero. Its parity is odd exactly on the desired set. Lemma~\ref{lem:stream} proves the claim, with $\limsup p(n)/n=b$ for every input. Taking $h(n)=n$ also gives the common global estimate $p(n)\le(b+1)n$.
+\end{proof}
+
+\begin{corollary}
+The possible countability index sets with a finite but unspecified lower limit are exactly $\Delta^0_3$, for either quantity. With some common bound they are exactly the finite Boolean combinations of $\Pi^0_2$ sets.
+\end{corollary}
+
+\begin{proof}
+Both upper bounds have been proved. For a $\Delta^0_3$ set, expand it and its complement as effective unions of $\Pi^0_2$ predicates. Interleave these lists starting at $1$, using even indices for membership. At stage $s$ take the least signaling index among the first $s+1$, with default $s+1$. Its lower limit is the least true index, and Lemma~\ref{lem:stream} gives countability exactly at the desired inputs.
+
+For a Boolean combination of finitely many predicates, list all subsets of the predicates in decreasing order of cardinality. Include the empty subset. Test the conjunction on each subset by its own progress measure. The earliest true conjunction corresponds exactly to the set of true predicates. Assign strictly increasing positive labels in the listed order, even exactly at the truth assignments satisfying the combination. Use the least signaling label, with the last label as default, truncating to $2s+2$ at first if necessary. Again the lower limit gives the required parity.
+\end{proof}
+
+Within uniformly decidable families the conjunction of the finite lower limit promise with countability is $\Sigma^0_3$ (an effective union of $\Pi^0_2$ predicates). So is the conjunction with uncountability. Indeed, guess a bound and combine its $\Pi^0_2$ test with the fixed-bound procedure. Both conjunctions can be $\Sigma^0_3$-complete. Put the witnesses for a complete set on the selected parity in the preceding construction and fill the opposite parity with false tests. With no witness the priority tends to infinity, so both promises fail.
+
+\section{One complexity function for all the trees}\label{sec:common}
+
+The difficulty in fixing word complexity is already visible in a tree with two levels. If both bits at the first level can be followed by both bits at the next, there are four patterns. Make just one node split at the second level and there are three, whichever node was chosen. We use as many levels as necessary and let precisely one node split at each level. The resulting pattern count is independent of the selected levels as well as of the selected nodes.
+
+\subsection*{Scheduling the splits}
+
+Let \(R\subseteq\N^{<\omega}\) be a computable prefix-closed tree containing the empty string. We first build a nonempty compact space \(K_R\subseteq\{0,1,!\}^{\N}\) whose extendable prefixes are decidable. Read binary symbols in blocks \(0^n1c\), with a freely chosen bit \(c\). On reading the \(1\) ending the zero run, append \(n\) to the current node and require that the new node belongs to \(R\). Read \(c\) as data, then start a fresh run. A finite binary string is legal if all node tests it has triggered pass. It may end in a zero run or just before a data bit. A legal prefix \(u\) may be terminated immediately as \(u!0^\omega\). All infinite binary strings whose finite prefixes are legal are also in \(K_R\). These rules decide extendability, including after a terminator, and define a closed set. The terminated points are isolated and dense.
+
+If \(R\) is well founded, a nonterminated member completes only finitely many blocks and is eventually zero. Hence \(K_R\) is countable. If \(R\) has a branch \((n_i)_{i\ge0}\), following it while varying the data bits gives an embedded Cantor space. Even in the root-only tree, the strings \(0^j!0^\omega\) supply infinitely many different isolated points. For the tree consisting of all finite sequences of zeros, the single branch alone supplies continuum many points.
+
+Encode $0,1,!$ as $00,01,10$, respectively. Let $B_R$ be the tree of prefixes of the coded points. Its membership test needs at most two choices for the completion of the last pair. Every vertex extends to a path. List the vertices with both children in length-lexicographic order as $u_0,u_1,\ldots$. The list is infinite since $K_R$ is infinite. For $x\in K_R$ set
+\[
+ z_i(x)=1\quad\Longleftrightarrow\quad
+             \text{the binary code of $x$ begins with }u_i1.
+\]
+This is an effective homeomorphism onto its image. To invert it, follow the unique child at a forced step and read the indicated bit at a split.
+
+\begin{lemma}\label{lem:split}
+For each finite $I\subseteq\N$ the set of patterns $(z_i(x))_{i\in I}$ is decidable uniformly in $R,I$ and has cardinality $1+|I|$.
+\end{lemma}
+\begin{proof}
+Test all extendable prefixes through the last indicated choice. For the count, adjoin a new largest index $t$. All paths through $u_t$ have identical earlier records. An earlier split is either strictly above $u_t$ or incomparable with it. Every old pattern can be extended by a zero, switching to the child $u_t0$ when necessary. Exactly one can be extended by a one, the earlier record of the paths through $u_t$. Induction starting from the empty pattern proves the formula.
+\end{proof}
+
+\subsection*{Recovering positions from gaps}
+
+Let $t_0=0$, $t_{i+1}=t_i+g_i$, with $g_0\ge8$ and $g_{i+1}\ge2g_i$. Use computable gaps. On an otherwise zero two-sided tape $v(x)$ place the three letters
+\[
+                       1\quad z_i(x)\quad 1
+\]
+at sites $t_i,t_i+1,t_i+2$. Let $X_R$ be the closure of all translates of the tapes $v(x)$ for $x\in K_R$.
+
+The only additions in the closure are the all-zero tape and translates of either single triple with zero padding. Bounded shifts are covered by compactness of $K_R$, and shifts going to infinity in absolute value eventually see at most one triple in each fixed window. Both single triples occur as limits since either central bit is possible at each index. In particular
+\[
+                   X_R\text{ is countable}\ \Longleftrightarrow\
+                   R\text{ is well founded}.
+\]
+Here we also used injectivity of $x\mapsto v(x)$.
+
+Call a triple visible in a window if the window includes a $1$ of that triple. Whenever two or more triples are visible, the window contains consecutive ones, in the order of the ones, separated by at least four zeros. Their distance must be $g_i-2$, and the sites of these ones must be $t_i+2$ and $t_{i+1}$ before translation. Thus the word itself fixes the window's position on the original tape. To decide membership, test the zero padding and all visible endpoints at this position, and apply Lemma~\ref{lem:split} to the centers in the window. In the absence of a long gap test against zero and the single triples. These tests are uniform in the tree.
+
+\begin{proposition}\label{prop:common}
+With $a_+=\max(a,0)$ the complexity is $2,4,8$ at lengths $1,2,3$ and, for $n\ge4$,
+\begin{align*}
+ p(n)=2n+3
+     &+\sum_{i\ge0}\big((n-g_i+2)_+ +2(n-g_i+1)_+\big)\\
+     &-2\sum_{i\ge0}(n-g_i-g_{i+1}+2)_+ .
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+The words at the first three lengths are unrestricted. For $n\ge4$, the words with at most one visible triple consist of zero, six boundary words ($1,01,11$ at the left with zero padding, and their reversals), and two full triples at each of $n-2$ positions. They give $2n+3$.
+
+For the rest, count integer window starts on the original tape. By the gap test different starts give disjoint sets of words. For a given start there is one word plus one more for each center in the window, by Lemma~\ref{lem:split}.
+
+First count the starts. Say a window crosses gap $i$ if it contains $t_i+2$ and $t_{i+1}$. There are $(n-g_i+2)_+$ such starts. For crossings of both gaps $i,i+1$ the corresponding number is $(n-g_i-g_{i+1}+2)_+$. Subtract the second counts from the first. Indeed a window crossing $a\ge1$ consecutive gaps contributes $a-(a-1)=1$.
+
+Next count pairs of a start and a center. Charge a crossed gap for each of its two adjacent centers in the window. For each side this gives $(n-g_i+1)_+$ starts. A center is charged twice precisely when both its neighboring gaps are crossed. Subtract the adjacent overlaps once more to obtain the formula.
+\end{proof}
+
+For $n\ge4$ write $k=\#\{i:g_i\le n+2\}$. Then
+\[
+                           k+2\le d(n)\le k+6.
+\]
+In fact, the summand indexed by $i$ in the first sum has increment $1$ at $g_i=n+2$, increment $3$ at $g_i<n+2$, and zero otherwise. The correction at the same index removes two units just when $g_i+g_{i+1}\le n+2$. This occurs for each $0\le i\le k-3$ since $g_{i+2}\ge 2g_{i+1}$. Thus each active index contributes between one and three units, and all but at most two contribute exactly one.
+
+Choose the gaps successively subject to the growth conditions above and
+\[
+                               h(g_i-2)\ge i+7 .
+\]
+Unboundedness and monotonicity make these choices effective. Then $k\to\infty$ and $h(n)\ge k+6$ from the first active index on. The function $p$ is computable from the gaps alone. This proves the complexity assertions of Theorem~\ref{th:main}.
+
+\section{Decidable prime models and reductions}
+
+Work on $\N\times\Z$ with the same permutation $S(j,k)=(j,k+1)$ for all trees. Enumerate the legal finite binary strings $w_j$ of the block parser with each occurring infinitely often, replacing illegal strings by the empty string in an enumeration with repetitions. Color column $j$ by $v(w_j!0^\omega)$.
+
+The translates of these terminated tapes are dense in $X_R$. Thus every allowed word occurs in infinitely many columns, and the structure is a model of $T_{X_R}$. Its coloring is computable uniformly from the tree. So is its elementary diagram by Proposition~\ref{prop:types}.
+
+For a legal string $w$, let $\theta_w(x)$ require the two ones of the first gap at offsets $2$ and $g_0$ with zeros throughout the open interval between them. This fixes the origin by the gap test. Also require, at offsets $t_i+1$, the decisions made at every split $u_i$ encountered while reading the two-bit code of $w!$. This finite quantifier-free formula fixes the entire color sequence. Indeed the terminator forces every remaining token. No orbit in any model can have two origins, since this would give a forbidden word.
+
+In a target model choose successively distinct $a_j\models\theta_{w_j}$. Each finite test has infinitely many witnesses. The origins lie in disjoint orbits, so $(j,k)\mapsto S^k a_j$ is an embedding. Quantifier elimination makes it elementary. Given the atomic diagram of the target, search for each successive witness, and invert $S$ when necessary by search as well. This proves primeness and uniform effective embeddability.
+
+Take a uniformly computable sequence of trees with $\Pi^1_1$-complete well-foundedness set \cite[Theorem 6.3.3]{vanoosten}, adjoining the root if necessary. Here $\Pi^1_1$ denotes the complements of projections of computable trees. For the upper bound, a compact space of color sequences is uncountable exactly when it contains a binary scheme of nested nonempty cylinders with incompatible children and diameters tending to zero. For necessity, delete the union of the basic open sets having countable intersection with the space. The remainder is nonempty, closed and has no isolated points, so successive splittings are possible. For sufficiency use compactness along every branch. Existence of the scheme is $\Sigma^1_1$ relative to the language. This completes the proof of Theorem~\ref{th:main}.
+
+\subsection*{Continuous reductions}
+
+Give binary subshifts the topology of agreement of languages up to finite lengths. Each fiber of the map $X\mapsto p_X$ is closed. In addition to uniform computability, the procedures give the following topological statements. Completeness here is under continuous reductions from Baire space $\N^{\N}$.
+
+\begin{corollary}
+On either of the promised spaces of Theorem~\ref{th:bound}, uncountability is $D_{2b-1}(G_\delta)$-complete. The lower bound holds even on the part where $\limsup p(n)/n=b$ and $p(n)\le bn+h(n)$ for every $n$, for $h$ as in that theorem. On the single closed fiber of Theorem~\ref{th:main}, countability is complete coanalytic.
+\end{corollary}
+\begin{proof}
+Every individual interval test uses finitely many words. For the first lower bound write each $G_\delta$ as a countable intersection of open sets, listing each open set as a union of basic cylinders. At stage $s$ check the first $s$ requirements against the first $s$ cylinders in each list. A longer verified initial segment gives a signal. Each stage depends on finitely many entries of the input, as does each language query in Lemma~\ref{lem:stream}. Thus the same parity construction is continuous.
+
+For the last assertion the binary scheme argument gives the coanalytic upper bound. If $C$ is coanalytic, its complement is the projection of a closed set of pairs $(x,y)$ of sequences of natural numbers. Take the tree of pairs of equal-length prefixes of that closed set. For given $x$ retain a finite $v$ if $(x\upharpoonright |v|,v)$ belongs to this tree, and include the root. Membership of each $v$ is clopen in $x$, and the resulting tree is well founded exactly for $x\in C$. Each query to the language in Section~\ref{sec:common} uses only finitely many of these decisions. This gives the reduction into the fixed fiber.
+\end{proof}
+
+\appendix
+\section{Two independent criteria for binary languages}\label{sec:appendix}
+
+The marked components in Section~\ref{sec:thin} were chosen to measure the number of tests. For checking the countability decision itself we give two other criteria, both proved in Lean. The first works by removing isolated orbits. The second allows transient paths as well and uses both time directions.
+
+\subsection{A finite list of cylinders}
+
+\begin{proposition}\label{prop:list}
+For a binary subshift the following finite certificate exists exactly when \(X'\) has finitely many orbits. Start with \(Y=X'\). At each step specify a cylinder meeting \(Y\) in at most one point and remove all shifts of that cylinder from \(Y\). Require the final residue to be empty. Under the assumption $\liminf d(n)<\infty$, existence of a certificate is equivalent to countability.
+\end{proposition}
+\begin{proof}
+Every residue is compact and invariant. When it is nonempty and has only finitely many orbits, it is countable and has an isolated point. An isolating cylinder removes one orbit. Conversely, each step of a successful list removes at most one orbit. The isolated points of \(X\) form a countable set since the space has a countable basis. The last assertion now follows from Proposition~\ref{lem:finite}.
 \end{proof}
 
 This description has a direct reading in the language. Let \(F\) be the list used so far, and \(C\) a test cylinder. For finite \(I\subset\Z\), intersect \(C\) with the complements of the shifts by \(I\) of all cylinders on the list, giving a clopen set \(C_I\). Then
@@ -114,19 +660,7 @@ This description has a direct reading in the language. Let \(F\) be the list use
  C\cap Y\ne\varnothing\quad\Longleftrightarrow\quad
        \forall I\ \forall k\quad |X\cap C_I|\ge k .
 \]
-Indeed each finite cut meets \(X'\) precisely when its compact intersection with \(X\) is infinite. Use compactness in \(X'\) over the finite cuts. The inequality is witnessed by \(k\) disjoint subcylinders of \(C_I\) whose words occur. This gives a \(\Pi^0_2\) test. A cylinder contains at most one residual point if no coordinate admits hits for both values there. Checking a given list is consequently \(\Pi^0_3\), including the final emptiness test. Existence gives a \(\Sigma^0_4\) description independent of the slope. To reach the sharp bound we next replace isolation by recurrence of finite states.
-
-The first derivative in Lemma~\ref{lem:finite} matters. Take the closure of the periodic words with one \(1\) every \(2^j\) sites, \(j\ge1\), including their translates. Periods at least \(n\) give at most \(n+1\) words of length \(n\). The smaller periods contribute at most \(\sum_{2^j<n}2^j<2n\). There are infinitely many periodic orbits, each isolated by two consecutive occurrences of \(1\) at its prescribed gap. As the periods tend to infinity the additional points are precisely the configurations with a single \(1\) and the all-zero point. These form the first derivative. The second consists of the all-zero point, and the third is empty. The example has one aperiodic orbit and the formula \(x=x\) has Morley rank three.
-
-\section{A countability test at bounded branching levels}\label{sec:thin}
-
-Write \(d(n)=p_X(n+1)-p_X(n)\). A word of length \(n\) is right special if both letters can follow it in \(X\). Every word extends, so \(d(n)\) counts the right special words of length \(n\). Reversing all words leaves \(d\) unchanged. We work under the weaker hypothesis
-\[
-             \exists b\ \forall N\ \exists n\ge N\qquad d(n)\le b.           \tag{1}
-\]
-Indeed, if \(p_X(n)\le bn\) arbitrarily far out and \(d(n)>b\) eventually, summation gives a contradiction. We may increase \(b\) to a positive integer.
-
-The source of the bound is the return-word construction of Donoso, Durand, Maass and Petite \cite[Section 5]{ddmp}. They obtain finite topological rank for infinite minimal systems at bounded lower linear slope. Here the input can include isolated cycles of arbitrarily large period and points that eventually run around a cycle in only one direction. The latter can make a last visit to a special word. We keep the resulting infinite interval as a tile. We only require a count of the possible pasts, so we can use the same construction a second time with time reversed.
+Indeed each finite cut meets \(X'\) precisely when its compact intersection with \(X\) is infinite. Use compactness in \(X'\) over the finite cuts. The inequality is witnessed by \(k\) disjoint subcylinders of \(C_I\) whose words occur. This gives a \(\Pi^0_2\) test. A cylinder contains at most one residual point if no coordinate admits hits for both values there. Checking a given list is consequently \(\Pi^0_3\), including the final emptiness test. Existence gives a \(\Sigma^0_4\) description independent of the slope.
 
 \subsection{Paths of bounded width}
 
@@ -158,159 +692,34 @@ Along a path start with the root offset and add each successive edge label. At e
 For the converse, each realized path fixes the whole past \(x(-i)\), \(i\ge0\). The level-\(j\) type and offset fix at least \(n_j\) letters ending at the origin, including the context to the left of the mark if needed. A configuration missing from the diagram has, at some scale, no marked site at or to the left of the origin. On that half-line the successive vertices of the finite word graph follow a deterministic map. A repeated vertex forces a cycle, and repetitions occur arbitrarily far to the left. More explicitly, among the \(p_X(n)+1\) consecutive vertices ending at any nonpositive site two coincide, so the last of them lies on a cycle. The cycles are disjoint, and consecutive sites follow the same cycle. Thus only countably many pasts are missed over all scales. Countability of the forward diagram gives countably many pasts. The reverse diagram gives countably many futures. Together a past and a future determine at most one point.
 \end{proof}
 
-\begin{proposition}\label{prop:auto}
-Under (1) the second jump decides countability. For a fixed bound \(b\) the test, on its promise, is a finite Boolean combination of \(\Pi^0_2\) predicates, uniformly in the given language algorithm.
-\end{proposition}
-\begin{proof}
-For each proposed \(b\) the assertion that arbitrarily long lengths have \(d(n)\le b\) is \(\Pi^0_2\). With \(0''\) find a successful \(b\), then enumerate the good lengths in order without the oracle. All capped matrices in both directions are now computable. Apply effective Büchi determinization \cite[Theorem 3.10]{piterman} to the automaton of Lemma~\ref{lem:diamonds}. In its deterministic parity run the set of states visited infinitely often determines acceptance. For each state this recurrence is a \(\Pi^0_2\) test, since the finite computations witnessing a visit beyond a given time can be enumerated. For fixed \(b\) only a fixed finite collection of states is needed. By Lemma~\ref{lem:pasts}, countability holds exactly when both runs reject. The countability test for the color space gives the claimed test for the theory by Proposition~\ref{prop:types}.
-\end{proof}
+\section{Scope of the formal verification}
 
+In the Lean files \texttt{OrbitMain} proves the finite-list equivalence for closed binary shifts satisfying a lower linear bound. The theorem \texttt{branching\_criterion} in \texttt{OrbitCriterion} proves the two-diagram equivalence from a bound on the differences at a strictly increasing sequence of lengths. The index $n$ there denotes length $n+1$.
 
-\section{Sharpness and the role of a common bound}\label{sec:clocks}
-
-The automaton in Proposition~\ref{prop:auto} has a fixed size once a branching bound has been fixed. This restriction on the range of possible index sets is exact. We give a uniform construction which also separates the cost of verifying the promise from the cost of deciding the promised problem. The input to the construction is an arbitrary computable sequence \(r_s\) of integers with \(0\le r_s\le s\), starting at \(s=0\).
-
-\begin{lemma}\label{lem:stream}
-There is a binary subshift \(X_r\) with uniformly decidable language having the following properties.
-\begin{enumerate}
-\item If \(m=\liminf_s r_s<\infty\), then \(\liminf_n p_{X_r}(n)/n\le m+4\). The space is countable exactly when \(m\) is even.
-\item If \(r_s\le B\) throughout, then \(p_{X_r}(n)\le 12(B+2)n\) for all positive \(n\).
-\item If \(r_s\to\infty\), the space is countable and \(d(n)\to\infty\).
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-At stage \(s\) keep one finite word \(U_j\) for each \(0\le j\le r_s\). Words at larger indices are discarded. Let \(T_{s-1}\) be the sum of the lengths of all periods output through stage \(s-1\), with \(T_{-1}=0\). Take
+The new files starting with \texttt{Scc} concern Theorem~\ref{th:cost}. On a common retained strongly connected component, \texttt{Graph.strict} proves
 \[
-             G_s=10(T_{s-1}+s+2).
+              r(F)+m(E)< r(E)+m(F)
 \]
-Retain all words still present and initialize every new or returning index \(j\) with the word \(1\,0^{G_s+j}1\). When \(r_s\) is odd replace the current word at \(r_s\) by
-\[
-                 U_{r_s}\,0^{G_s+s+1}\,U_{r_s}.
-\]
-No other word is doubled. Output, for each active index \(j\), the full periodic orbit of the period
-\[
-                     U_j\,0^{G_s+2s+2}.                                  \tag{2}
-\]
-Use the word length as the period length in the definition of \(T_s\), even if a smaller period would do. Let \(X_r\) be the closure of all output orbits together with zero and the translates of the sequence with a single \(1\). Discarding a word from the stage construction leaves every previously output orbit in the space.
+from actual paths, their endpoints, the indicated identities of capped matrices, the nesting of vertex images and the diagonal conditions. The theorem constructs the extra circulation. The files also prove the weak inequality, the budget from the identity, and the two-edge lower estimate from preservation of the starting edge at a fixed source.
 
-Fix \(n\ge1\) and take the first \(s\) with \(G_s\ge n\). All later periods are assembled from words active at stage \(s\) and single letters \(1\), with gaps of at least \(n\) zeros between pieces. A length-\(n\) window meets at most one piece in a nonzero symbol. Every window in a zero-padded piece already occurs at stage \(s\) or in the single-site orbit. Cylinders are open, so closure adds no words. This is the decision procedure.
+The file \texttt{SccTransfer} proves the exchange of factors for thinness, return counts and fixed vertex counts. The file \texttt{SccThreshold} checks the bound and parity of the maximum alternation from strict descent, and identifies the late tests given a homogeneous subsequence and the factor property.
 
-At length \(n=G_s\) the earlier stages contribute at most \(T_{s-1}\) words. Of the old pieces only those retained at stage \(s\) need be counted again. The new initializations and doublings split into singletons and old pieces at this length. A padded old piece \(U\) contributes at most \(n+|U|-1\) windows meeting it. The sum of the lengths of the retained pieces is at most \(T_{s-1}\). Hence
-\[
- p_{X_r}(G_s)\le 2T_{s-1}+(r_s+1)G_s+G_s+1\le(r_s+4)G_s .
-\]
-For the uniform assertion, every period output at stage \(t\) has length at most \(5G_t\). Indeed, an initialized word has length at most \(G_t+t+2\), a retained word has length at most \(T_{t-1}\), and the doubling and final spacer together preserve the displayed bound by the choice of \(G_t\). For \(G_{s-1}<n\le G_s\) with \(s>0\),
-\[
-     T_{s-1}\le T_{s-2}+5(B+1)G_{s-1}\le(1+5(B+1))n .
-\]
-Counting earlier stages as above gives \(p_{X_r}(n)\le 2T_{s-1}+(B+2)n+1\), which implies the claimed constant. For \(s=0\) there are only the zero and single-site windows at these lengths.
+In \texttt{SparsePath}, an ordered list of all genuine binary splits, with the two witnesses at each split, gives an injective coding of distinct paths and the exact pattern cardinality in Lemma~\ref{lem:split}. The file \texttt{SparseScore} bounds the first difference starting from the sum in Proposition~\ref{prop:common}. The geometric count giving that sum, the reduction to components and homogeneous blocks, the effective hierarchy arguments, the examples and the model theory are proved in the text.
 
-Now let the lower limit be \(m<\infty\). All smaller indices eventually retain fixed words. Index \(m\) is eventually always present. Each larger index is discarded infinitely often, or ceases to be active altogether. In any sequence of later and later stages using such larger indices, the last initialization times tend to infinity, even if the chosen indices vary. Indeed an intervening visit to \(m\) removes all of them simultaneously. The minimum gap between successive ones in these periodic configurations tends to infinity. Their only possible limits are zero and single-site points. A fixed word repeated with the exterior spacers in (2) tending to infinity gives at most its own orbit with zeros on both sides, and zero. Thus for even \(m\) the closure is countable.
-
-For odd \(m\) the surviving word there is doubled infinitely often. Place its first \(1\) at the origin. The successive words are nested prefixes, and (2) converges along these stages to a point \(x\) with no ones to the left of its first \(1\). Every finite window of \(x\) occurs infinitely often in \(x\). In fact, for a window touching the left zero padding take a sufficiently late copy following a gap longer than that padding. For an interior window take a prefix containing it and use the later copies of that prefix. The translates are distinct, since \(x\) has a first \(1\). Every cylinder meeting the orbit closure therefore contains infinitely many translates. This nonempty perfect subset of \(X_r\) proves uncountability.
-
-Finally suppose \(r_s\to\infty\). Every fixed index is eventually present permanently and doubled only finitely often. Across unbounded indices the minimum gap tends to infinity since initialization of index \(j\) occurs no earlier than stage \(j\). The same limit argument gives countability. The final words have pairwise distinct first internal gaps \(g_j\), since initialization assigns a different gap to each new index and later doublings preserve it. Each such word occurs padded on both sides by infinitely many zeros in a limit of (2). For every \(n>g_j\) the suffix
-\[
-                0^{n-g_j-1}\,1\,0^{g_j}
-\]
-can be followed by \(1\) in this limit and by \(0\) in the single-site orbit. These are distinct right special words at every sufficiently large common length for any finite selection of indices. Thus \(d(n)\to\infty\).
-\end{proof}
-
-\begin{theorem}\label{th:sharp}
-For uniformly decidable binary subshifts of finite lower linear slope, the possible countability index sets are exactly the \(\Delta^0_3\) sets. If the family is required to have a common bound on the lower slope, the possible sets are exactly the finite Boolean combinations of \(\Pi^0_2\) sets. The same two assertions hold with a bound on \(\liminf d(n)\) in place of the slope. For the common-bound realizations one may even impose a common bound on \(p_X(n)/n\) at every length.
-\end{theorem}
-\begin{proof}
-The upper assertions follow from Proposition~\ref{prop:auto} and the equivalence of \(\Delta^0_3\) with computability in \(0''\). In the common-bound assertion the same finite automaton construction works on the whole family, whether or not a bound is part of the input.
-
-For a \(\Delta^0_3\) set \(A\), write membership and nonmembership as countable effective unions of \(\Pi^0_2\) predicates. Interleave the lists, using even indices for membership and odd indices for nonmembership. On input \(e\) let predicate \(j\) have the form
-\(\forall u\,\exists v\,R(e,j,u,v)\) with \(R\) computable. At stage \(s\) the progress at \(j\) is the largest \(k\le s\) for which all \(u<k\) have witnesses \(v\le s\). This nondecreasing number increases infinitely often exactly when the predicate is true. Let \(r_s\) be the least \(j\le s\) making progress at that stage, using \(s\) if none does. The least true index is finite and equals \(\liminf r_s\). Lemma~\ref{lem:stream} gives the required family.
-
-For a Boolean combination of \(q\) predicates, run the same progress tests for these \(q\) predicates. At stage \(s\) let \(I_s\) be the set making progress. Merely evaluating the formula on \(I_s\) would lose the case in which two true predicates progress at alternating stages. Instead list all subsets \(J\) of the \(q\) tests in decreasing order of size, breaking ties arbitrarily. For each \(J\) monitor the minimum of its progress numbers, using \(s\) for the empty subset. Assign strictly increasing natural labels to this ordered list, with a label even precisely when the formula is true on that subset as its exact truth assignment. Take the least label whose monitor increases. If needed, use the last label as a default, and truncate the finitely many initial outputs to \(s\). A monitor increases infinitely often exactly when all members of \(J\) are true. The earliest such subset is the full set of true predicates. This gives the bounded stream required by the second assertion.
-\end{proof}
-
-The distinction between the two classes is strict. Enumerate finite Boolean formulas with leaves from a universal effective list of \(\Pi^0_2\) predicates, and let \(B_i\) be the set defined by formula \(i\). A single \(0''\) algorithm can evaluate each finite formula on each input. Thus \(\{i:i\notin B_i\}\) is \(\Delta^0_3\) and differs from every \(B_i\). This completes the proof of Theorem~\ref{th:main}(i).
-
-Taking \(A\) to be the second jump itself shows that the oracle bound is sharp even on a family with a common linear bound at all lengths. Indeed \(0''\) is \(\Sigma^0_2\), the complement of a single \(\Pi^0_2\) condition. There is a related distinction when no promise is made. Within any uniformly decidable family, each of the two conjunctions
-\[
-  \text{finite lower slope and countable},\qquad
-  \text{finite lower slope and uncountable}
-\]
-is \(\Sigma^0_3\). Existentially quantify a bound, require the corresponding \(\Pi^0_2\) slope test, and use the fixed-bound procedure. A finite Boolean combination of \(\Pi^0_2\) tests lies in \(\Delta^0_3\). Either conjunction can be made \(\Sigma^0_3\)-complete. Use the progress construction for a single \(\Sigma^0_3\)-complete set, put all its candidate witnesses on the selected parity and fill the opposite parity with false predicates. In the negative case \(r_s\to\infty\), and the third clause of Lemma~\ref{lem:stream} excludes even (1). This also proves both completeness statements with (1) as the complexity constraint.
-
-
-\section{Coding a tree into one color}
-
-Let \(R\subseteq\N^{<\omega}\) be a computable prefix-closed tree containing the empty string. We first build a nonempty compact space \(K_R\subseteq\{0,1,!\}^{\N}\) whose extendable prefixes are decidable. Read binary symbols in blocks \(0^n1c\), with a freely chosen bit \(c\). On reading the \(1\) ending the zero run, append \(n\) to the current node and require that the new node belongs to \(R\). Read \(c\) as data, then start a fresh run. A finite binary string is legal if all node tests it has triggered pass. It may end in a zero run or just before a data bit. A legal prefix \(u\) may be terminated immediately as \(u!0^\omega\). All infinite binary strings whose finite prefixes are legal are also in \(K_R\). These rules decide extendability, including after a terminator, and define a closed set. The terminated points are isolated and dense.
-
-If \(R\) is well founded, a nonterminated member completes only finitely many blocks and is eventually zero. Hence \(K_R\) is countable. If \(R\) has a branch \((n_i)_{i\ge0}\), following it while varying the data bits gives an embedded Cantor space. Even in the root-only tree, the strings \(0^j!0^\omega\) supply infinitely many different isolated points. For the tree consisting of all finite sequences of zeros, the single branch alone supplies continuum many points.
-
-Fix \(h\) from Theorem~\ref{th:main}. Choose computably integers \(d_0\ge3\), \(d_{j+1}\ge2d_j\) so that
-\[
- h(\lfloor d_j/3\rfloor)\ge 3^{j+4}.
-\]
-Use the temporary alphabet \(\{\cdot,\#,a,b,c\}\). For \(z\in K_R\) put a marker \(\#\) at coordinate zero in a two-sided configuration \(v_z\). At \(d_{4i}\) place \(a,b,c\) according as \(z_i=0,1,!\). Put \(a,b,c\), respectively, at \(d_{4i+1},d_{4i+2},d_{4i+3}\), independently of \(z\). Fill all other sites with dots. Let \(Y_R\) be the closure of the translates of all \(v_z\).
-
-\begin{lemma}\label{lem:sparse}
-The cylinder with marker at zero is homeomorphic to \(K_R\). Apart from translates of \(v_z\), \(Y_R\) contains only the all-dot point and translates of the three single-letter points. Its language is decidable uniformly from \(R,h\), and \(p_{Y_R}(n)=O(nh(n))\) uniformly in \(R\).
-\end{lemma}
-\begin{proof}
-For bounded translating offsets, pass to a constant offset and a convergent subsequence of \(z\)'s. For offsets escaping to infinity, every fixed window eventually sees at most one occupied site, because the gaps between successive \(d_j\) tend to infinity. Conversely, each singleton is approached by centering at far-out prescribed copies of its letter. Arbitrarily large blank gaps give the all-dot point. The marker recovers the origin, and the symbols at \(d_{4i}\) recover \(z_i\), yielding the claimed homeomorphism and the complete list of limits.
-
-For a length-\(n\) word with one marker the origin is determined, and multiple markers are impossible. With no marker, all words with at most one nondot letter occur. For two or more occupied sites, the rightmost site in an anchored representative lies at most \(2n\) from the origin. Indeed its preceding occupied site is at most half as far and lies in the same window. Thus it suffices to test integer window starts between \(-n\) and \(2n\). For each proposed location, test all fixed symbols and fill in the finitely many data coordinates up to the last one queried. There are finitely many possible prefixes of that length, and extendability in \(K_R\) is decidable. This also handles a fixed origin in a word containing the marker.
-
-There are at most \(1+4n\) words with at most one occupied site. For each of the \(3n+1\) possible starts covering two or more, the relevant \(d_j\)'s are at most \(3n\). If \(k\) of them lie in this range then \(3^k\le h(n)\), by the spacing rule (also for \(k=0\)). Thus the number of words is at most \(1+4n+(3n+1)h(n)\).
-\end{proof}
-
-To obtain a single binary predicate, assign the five letters distinct triples \(u_0u_1u_2\) from \(000,001,010,011,100\), in the order listed. Replace a letter by the length-nine block
-\[
-             110\,u_0\,0\,u_1\,0\,u_2\,0 .
-\]
-Let \(X_R\) consist of the nine phases of the resulting coded configurations. Consecutive ones occur exactly at block starts, including across block boundaries. Each phase is a clopen copy of \(Y_R\). A finite binary word can be checked by trying all phases, filling the two partial end blocks, decoding, and using Lemma~\ref{lem:sparse}. A window meets at most \(\lceil n/9\rceil+1\) blocks, so \(p_{X_R}(n)\le9p_{Y_R}(\lceil n/9\rceil+1)\). The constant in the \(O(nh(n))\) bound is uniform. The formula \(M(x)\) asserting the binary block for \(\#\) at \(x\) cuts out one clopen copy of \(K_R\). In particular Proposition~\ref{prop:rank} computes the Morley rank of this fixed formula from the derivatives of \(K_R\).
-
-\begin{proposition}\label{prop:slow}
-For the coded family the number of right special binary words of length \(n\) tends to infinity and is at most \(h(n)\) for all sufficiently large \(n\), uniformly in the tree for the upper bound.
-\end{proposition}
-\begin{proof}
-For \(n\ge10\) every length-\(n\) word contains a block start \(11\), so its phase is known. A right special word can branch only at one of the three data bits of a block. In one of the two extensions the current letter is different from the dot. Fix such an occurrence. If every earlier block meeting the window is a dot, a choice of the current letter and the position of the branching bit already fixes the whole window. This accounts for at most \(15\) words.
-
-Otherwise there is an earlier occupied block. The occurrence is in a translate of an anchored configuration by Lemma~\ref{lem:sparse}. The current occupied site has coordinate \(d_j\). Its predecessor lies at most \(d_j/2\) from the anchor and within \(n\) sites of the current one in the temporary alphabet. Thus \(d_j\le 2n\). For each \(j\) there are at most three possible bit positions and at most \(3^{j+1}\) assignments up to and including this site. Everything earlier is fixed once these symbols are specified. If \(k\) sites \(d_j\) lie at or below \(2n\), this gives
-\[
-     d(n)\le 15+3\sum_{j=0}^{k-1}3^{j+1} \le 15+\tfrac92\,3^k.
-\]
-For \(k\ge1\), monotonicity and the spacing rule give \(h(n)\ge 3^{k+3}\), which suffices. For \(k=0\) it is enough to take \(n\) past the first time \(h\) reaches \(15\).
-
-For the other direction take \(r\) different terminated centers with marker blocks starting at zero. Their binary right rays form \(r\) distinct branches of a prefix tree, and the left rays are identical. Truncate at a depth distinguishing the \(r\) rays. The resulting finite tree has \(r-1\) binary branch vertices after unary vertices are suppressed. Each branch prefix has length at least nine, since the marker block is common. For \(n\) beyond the truncation depth, pad each such prefix on the left to length \(n\) by the common past. This gives \(r-1\) right special words. Different prefix lengths put the unique marker block in different positions. At equal lengths different prefixes remain distinct. Since \(r\) was arbitrary, \(d(n)\to\infty\). Summing the differences gives both assertions on \(p_X\) in Theorem~\ref{th:main}(ii).
-\end{proof}
-
-\section{Effective prime embeddings and completeness}
-
-Enumerate the finite legal binary strings \(u_j\) with each occurring infinitely often. This enumeration is computable uniformly in the input tree: enumerate all pairs of a finite binary string and a natural number, replacing illegal strings by the empty string. On column \(\{j\}\times\Z\) use the binary code of \(v_{u_j!0^\omega}\), with the marker block starting at zero. This gives a computable coloring of the fixed permutation. The translated terminated points are dense in \(X_R\), by density in \(K_R\) and the closure construction. Every allowed word therefore occurs in infinitely many columns and every forbidden word is absent. Proposition~\ref{prop:types} makes the elementary diagram of this presentation decidable uniformly.
-
-For each legal \(u\), there is a computable quantifier-free formula \(\theta_u(x)\) requiring the marker at \(x\) and the data blocks for \(u!\) at the indicated positive offsets. These offsets in the binary structure are \(9d_{4i}\). It follows from the description of \(K_R\) that \(\theta_u\) determines the entire two-sided color sequence of \(x\). Moreover, in any model of \(T_{X_R}\) a permutation orbit contains at most one marker start: any two would witness a forbidden finite word.
-
-In any target model, choose successively distinct \(a_j\models\theta_{u_j}\). Each such finite test has infinitely many witnesses, and distinct marker starts have disjoint orbits. Thus \((j,k)\mapsto S^k a_j\) preserves and reflects colors and term equalities. Quantifier elimination makes it elementary, proving primeness. In a computable target, search for each \(a_j\) using the finite test and the preceding names. The inverse of a computable permutation is computable by search as well. This proves Theorem~\ref{th:main}(iii).
-
-Finally \(X_R\) is countable exactly when \(K_R\) is countable, by Lemma~\ref{lem:sparse} and the finite phase coding. Proposition~\ref{prop:types} converts this into
-\[
-       R\text{ is well founded}\quad\Longleftrightarrow\quad
-       T_{X_R}\text{ is }\omega\text{-stable}.
-\]
-The tree normal form supplies a uniformly computable sequence with \(\Pi^1_1\)-complete well-founded indices \cite[Theorem 6.3.3]{vanoosten}. Adjoining the empty root preserves ill-foundedness. For the upper bound, a compact color space is uncountable exactly when its extendable windows contain a binary tree of nested cylinders with incompatible children and diameters tending to zero. Split inside the perfect kernel in one direction, and apply compactness along each branch in the other. Existence of such a tree is \(\Sigma^1_1\) relative to the language, completing the proof.
-
-\section{Formal proofs of the two countability criteria}
-The accompanying Lean development takes a subshift to be a closed set of functions \(\Z\to\{0,1\}\) invariant under all integer shifts. The theorem \texttt{countable\_iff\_test} in \texttt{OrbitMain} proves the finite certificate characterization from the lower linear bound, with witnesses expressed by finite partial words and the language predicate. In \texttt{OrbitCriterion}, \texttt{branching\_criterion} gives the two-diagram equivalence directly from bounds on the first differences along any strictly increasing sequence. The index \(n\) there denotes a window of length \(n+1\). The proof includes the finite-width path argument, the realization and uniqueness of codes, and the finite bound for missed pasts at each level. A diamond in the code is expressed by a change of path after a fixed prefix with unchanged eventual tail. The first divergence and the subsequent reunion give the interval in Lemma~\ref{lem:diamonds}. The formal statements concern countability. The effective interpretation, automata, hierarchy arguments, constructions of hard families and model theory are proved in the text.
+The supplementary finite checks enumerate all binary labeled strongly connected graphs with one or two vertices and both labels available at each vertex. Among $4\,342\,620$ capped path assignments with idempotent vertex functions there are $204$ thin and $3\,601$ thick idempotents. All $858$ nested thin pairs and $292$ nested thin--thick--thin triples pass the inequalities. A second check constructs the words directly for every schedule of five successive splits and two choices of gaps, comparing $29\,520$ values of the complexity with the formula. For rotations, cyclic windows agree with direct intercept computations in $6\,108$ tests. The checks also compare words within $1\,585$ Farey intervals and through all $1\,728$ five-stage streams with $k_s\le\min(6,2s+2)$.
 
 \section*{Acknowledgment}
-Zirun Nie proposed the model-theoretic direction and asked for a sharp comparison with prior work. Astra, the GPT-6-family assistant in OpenAI Codex, developed the constructions and proofs, checked the literature and wrote the manuscript. For this revision Astra found the two-diagram procedure, constructed the matching lower bounds, refined the sparse coding to control the first difference and wrote and checked the Lean development.
+Zirun Nie proposed the model-theoretic direction and asked that the earlier results be revisited with the sharp bounds in view. Astra, the OpenAI Codex assistant, developed the proofs and constructions, checked the literature, wrote the paper and prepared and ran the formal and finite checks. In this revision Astra found the circulation accounting for the strict loss of dimension, used rotation languages to attain the upper slope and arranged the tree splits to keep all word counts fixed.
 
 \begin{thebibliography}{9}
 \bibitem{andrews} U. Andrews, \href{https://conferences.leeds.ac.uk/lc2016/wp-content/uploads/sites/4/2017/01/s-Andrews-2.pdf}{Computable Model Theory, Part 2}, Logic Colloquium, Leeds, 2016, slide 27.
 \bibitem{cenzer} D. Cenzer, A. Dashti, F. Toska and S. Wyman, \href{https://doi.org/10.1007/s00224-011-9358-z}{Computability of countable subshifts in one dimension}, \emph{Theory Comput. Syst.} 51 (2012), 352--371.
 \bibitem{ddmp} S. Donoso, F. Durand, A. Maass and S. Petite, \href{https://arxiv.org/abs/2003.06328v2}{Interplay between finite topological rank minimal Cantor systems, \(\mathcal S\)-adic subshifts and their complexity}, arXiv:2003.06328v2 (2020).
+\bibitem{fj} A. Frid and D. Jamet, \href{https://doi.org/10.1051/ita/2014019}{The number of binary rotation words}, \emph{RAIRO Theor. Inform. Appl.} 48 (2014), 453--465.
 \bibitem{laskowski} M. C. Laskowski, \href{https://doi.org/10.2178/jsl.7801120}{Mutually algebraic structures and expansions by predicates}, \emph{J. Symbolic Logic} 78 (2013), 185--194.
+\bibitem{op} N. Ormes and R. Pavlov, \href{https://arxiv.org/abs/1907.06626}{On the complexity function for sequences which are not uniformly recurrent}, arXiv:1907.06626 (2019).
 \bibitem{pv} R. Pavlov and P. Vanier, \href{https://doi.org/10.3934/dcds.2020334}{The relationship between word complexity and computational complexity in subshifts}, \emph{Discrete Contin. Dyn. Syst.} 41 (2021), 1627--1648.
 \bibitem{peretyatkin} M. G. Peretyat'kin, \href{https://doi.org/10.33048/semi.2024.21.021}{The Tarski--Lindenbaum algebra of the class of prime models with infinite algorithmic dimensions having omega-stable theories}, \emph{Sib. Electron. Math. Rep.} 21 (2024), 277--292.
-\bibitem{piterman} N. Piterman, \href{https://doi.org/10.2168/LMCS-3(3:5)2007}{From nondeterministic Büchi and Streett automata to deterministic parity automata}, \emph{Log. Methods Comput. Sci.} 3 (2007), no. 3, article 5.
 \bibitem{vanoosten} J. van Oosten, \href{https://webspace.science.uu.nl/~ooste110/syllabi/compthmoeder.pdf}{\emph{Basic Computability Theory}}, Utrecht University, revised 2013, Theorem 6.3.3.
 \end{thebibliography}
 \end{document}

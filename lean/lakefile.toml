@@ -1,5 +1,5 @@
 name = "orbit_peel"
-version = "2.0.0"
+version = "3.0.0"
 defaultTargets = ["OrbitCriterion"]
 
 [leanOptions]
@@ -33,5 +33,25 @@ roots = [
   "OrbitTail",
   "OrbitTiles",
   "OrbitWidth",
-  "OrbitWindow"
+  "OrbitWindow",
+  "SccBasis",
+  "SccBudget",
+  "SccCap",
+  "SccCoeff",
+  "SccColumns",
+  "SccCycle",
+  "SccDeep",
+  "SccDouble",
+  "SccLedger",
+  "SccLost",
+  "SccOrder",
+  "SccProduct",
+  "SccRank",
+  "SccStrict",
+  "SccThreshold",
+  "SccTransfer",
+  "SccWalk",
+  "SparsePath",
+  "SparseScore",
+  "SparseSplit"
 ]
