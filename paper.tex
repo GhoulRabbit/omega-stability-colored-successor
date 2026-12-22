@@ -30,7 +30,7 @@
 \end{center}
 \noindent\textbf{Abstract.} How much can the number of allowed words tell us about the countability of a subshift? Write $p(n)$ for the number of words of length $n$ and $d(n)=p(n+1)-p(n)$. With a decidable language and $\liminf d(n)\le b$, uncountability has exactly $2b-1$ levels of difference over $\Pi^0_2$, for every positive integer $b$. The same classification holds under a bound $b$ on the lower or upper limit of $p(n)/n$. It is sharp even at upper slope exactly $b$. At the heart of the upper bound is a loss of dimension on a graph whenever a recurrent choice appears and then disappears. For countable shifts the maximum Cantor--Bendixson height is $b+2$ under either lower limit bound. With upper slope at most $b$ it falls to $b+1$, and rises again at $b+1/2$. In the opposite regime we can fix the entire function $p$, with $d(n)$ tending to infinity arbitrarily slowly, and still have $\Pi^1_1$-complete countability. These bounds classify $\omega$-stability for a free permutation with one unary color. Even the last family admits uniformly decidable prime models on a single prescribed permutation.
 
-\section{The cost of recognizing countability}
+\section{Recognition of countability by word complexity}
 
 Suppose that for arbitrarily large $n$ just one binary word of length $n$ can be followed by either bit. On the shift of tapes with at most one $1$ a block of zeros has this property, but taking the exit uses up the only $1$. In the rotation coding of Section~\ref{sec:slopes} at an irrational slope the single fork at each length is visited repeatedly. These two possibilities differ by a continuum of points. With a decision procedure for the finite words, the distinction can be made by asking whether one computably observable event recurs infinitely often. Allow two such words and one recurrence question no longer suffices. The exact cost is three nested tests.
 
@@ -77,7 +77,7 @@ The set of $e$ for which $X_e$ is countable is $\Pi^1_1$-complete under many-one
 
 For $A=\{0,1\}$ we work with a permutation $S$ and a unary predicate $P$. We name $S^{-1}$ when discussing quantifier elimination. The theory $T_X$ requires $S$ to act freely, forbids words outside $\Lang(X)$ and requires every allowed word at arbitrarily many distinct sites. A word at $a$ records $P(S^i a)$ for $0\le i<n$. A complete theory in a countable language is $\omega$-stable when over each countable parameter set there are only countably many complete one-types. Proposition~\ref{prop:types} identifies this condition with countability of $X$ and interconverts the two decision procedures. Thus the complements of the sets in Theorem~\ref{th:bound} describe recognition of $\omega$-stability under either promise. The maximum Morley rank of $x=x$ in the $\omega$-stable case is $b+2$ under either lower limit promise. For upper slope it has a different threshold, halfway between consecutive integers (Corollary~\ref{cor:upperrank}).
 
-\subsection*{Where the number of tests comes from}
+\subsection*{Bounds on the number of finite tests}
 
 At a length with $d(n)\le b$, retain the strongly connected components of the word graph in which a genuine choice is possible. Collapse deterministic stretches. At most $b$ vertices remain. A path at a higher level projects to a path at a lower level, so the relevant finite data consist of a vertex map and a matrix of edge counts. Two occurrences of an edge in its own image give two distinct ways to lift it. On a sequence of levels with the same return data this gives a Cantor set. With no such doubling there are only countably many paths.
 
@@ -151,7 +151,7 @@ Consider a nonisolated periodic point \(x\) of period \(q\). Choose points \(x_i
 In a closed invariant set consisting of finitely many orbits, choose an aperiodic one with maximal closure, if any. Its representative is outside every other orbit closure since the other aperiodic closures are distinct and no periodic orbit contains it. Shrinking its private cylinder to avoid these finitely many closures isolates it. At each derivative step we therefore lose at least one aperiodic orbit until only a finite set is left. Starting with $X'$ gives the first assertion. With finitely many periodic orbits we may start at $X$.
 \end{proof}
 
-\subsection*{What the upper slope sees}
+\subsection*{Upper complexity slope and derivative rank}
 
 The extra derivative step in Proposition~\ref{lem:finite} is expensive. Periodic approximants are cheap at lengths much greater than their periods. At lengths close to twice the distance between two visits to a suitable cylinder, they cost an additional half unit of slope.
 
@@ -321,7 +321,7 @@ Color a pair of levels by its composite morphism, including the source and targe
 For a thin idempotent the support relation is transitive and has no cycle on distinct edges. Indeed, a return through a different edge would give a positive diagonal by transitivity and then two returns in the square, one through that different edge and one through itself. Thus every infinite path is eventually constant on the selected levels. From then on even the intermediate arrows are uniquely determined. There are just countably many choices of a finite prefix.
 \end{proof}
 
-\section{The cost of an intervening double return}\label{sec:descent}
+\section{Bounds for an intervening double return}\label{sec:descent}
 
 Write $F\preceq E$ when $F=X E Y$ for some composable morphisms. This means that a block of type $E$ can occur as a factor of a block of type $F$ in the finite category. For a thin idempotent $E$, let
 \[
@@ -395,7 +395,7 @@ It remains to exclude cancellation by the first set of columns. Write
 For $d\in D$ we have $U_{dc}=0$, since otherwise $F=U^2F$ would have a doubled diagonal at $d$, using $U_{cc}=2$. Hence $w$ is zero on $D$. The submatrix $H[D,L\setminus D]$ vanishes by transitivity of the support of $F$. Since $H[D,D]$ is invertible, any representation of $w$ using columns indexed by $L$ must have all coefficients on $D$ zero. But the remaining columns vanish in row $c$. This contradicts $w_c>0$. The second set of vectors cannot help, by the boundary coordinates. We have gained one independent vector, proving strict descent.
 \end{proof}
 
-\subsection*{Why three changes really can occur}
+\subsection*{An example attaining three changes}
 
 Here is the smallest example in which a double return can disappear. Use vertices $v,w$, with the displayed edges labeled by their column numbers:
 \[
@@ -420,7 +420,7 @@ After capping, each row is idempotent and absorbs the preceding row on either si
 \]
 Reading from right to left gives thin, thick, thin, thick. The return $d$ doubles and disappears. Of the two units lost from $r$ between $I$ and $F$, one pays for the identification of $v$ and $w$. The other is the genuine drop from $q(I)=2$ to $q(F)=1$.
 
-\subsection*{Reading the answer from a sequence of finite tests}
+\subsection*{Decision by a sequence of finite tests}
 
 For any idempotent $F$ on a nonempty graph let $\lambda(F)$ be the maximum number of changes between thin and thick along a descending chain for $\preceq$, starting at an identity and ending at $F$. A chain starts thin. Each thin--thick--thin passage costs at least one unit of $q$, so
 \[
@@ -544,11 +544,11 @@ For a Boolean combination of finitely many predicates, list all subsets of the p
 
 Within uniformly decidable families the conjunction of the finite lower limit promise with countability is $\Sigma^0_3$ (an effective union of $\Pi^0_2$ predicates). So is the conjunction with uncountability. Indeed, guess a bound and combine its $\Pi^0_2$ test with the fixed-bound procedure. Both conjunctions can be $\Sigma^0_3$-complete. Put the witnesses for a complete set on the selected parity in the preceding construction and fill the opposite parity with false tests. With no witness the priority tends to infinity, so both promises fail.
 
-\section{One complexity function for all the trees}\label{sec:common}
+\section{A common complexity function for the tree family}\label{sec:common}
 
 The difficulty in fixing word complexity is already visible in a tree with two levels. If both bits at the first level can be followed by both bits at the next, there are four patterns. Make just one node split at the second level and there are three, whichever node was chosen. We use as many levels as necessary and let precisely one node split at each level. The resulting pattern count is independent of the selected levels as well as of the selected nodes.
 
-\subsection*{Scheduling the splits}
+\subsection*{Choice of splitting levels}
 
 Let \(R\subseteq\N^{<\omega}\) be a computable prefix-closed tree containing the empty string. We first build a nonempty compact space \(K_R\subseteq\{0,1,!\}^{\N}\) whose extendable prefixes are decidable. Read binary symbols in blocks \(0^n1c\), with a freely chosen bit \(c\). On reading the \(1\) ending the zero run, append \(n\) to the current node and require that the new node belongs to \(R\). Read \(c\) as data, then start a fresh run. A finite binary string is legal if all node tests it has triggered pass. It may end in a zero run or just before a data bit. A legal prefix \(u\) may be terminated immediately as \(u!0^\omega\). All infinite binary strings whose finite prefixes are legal are also in \(K_R\). These rules decide extendability, including after a terminator, and define a closed set. The terminated points are isolated and dense.
 
@@ -675,7 +675,7 @@ With disjoint intervals we can independently retain the original route or take i
 Number the vertices using \(w\) labels, padding with unused labels. The automaton follows a main path. At a guessed step it starts following a second path from the same vertex, choosing a distinct first edge. If the targets coincide it requires multiplicity at least two. While separated, it tracks both vertices, and on meeting again it records a completion and continues in the single-path state. A completion on one step is allowed. The acceptance condition is infinitely many completions. Any diamond contains a first divergence followed by a reunion, and the rule also handles parallel edges. Thus the finite data in the statement suffice.
 \end{proof}
 
-\subsection{From words to two diagrams}
+\subsection{Construction of the two diagrams from words}
 
 Choose any strictly increasing sequence \(n_0,n_1,\ldots\) of positive lengths satisfying \(d(n_j)\le b\). At scale \(n\) mark a site \(a\) in a configuration \(x\) if the word \(x[a-n+1,a]\) is right special. The marks are nested as \(n\) increases, since every suffix of a right special word is right special. The type at a mark consists of the word and the next bit \(x(a+1)\). There are at most \(2b\) types at the chosen scales.
 
@@ -709,7 +709,7 @@ In \texttt{SparsePath}, an ordered list of all genuine binary splits, with the t
 The supplementary finite checks enumerate all binary labeled strongly connected graphs with one or two vertices and both labels available at each vertex. Among $4\,342\,620$ capped path assignments with idempotent vertex functions there are $204$ thin and $3\,601$ thick idempotents. All $858$ nested thin pairs and $292$ nested thin--thick--thin triples pass the inequalities. A second check constructs the words directly for every schedule of five successive splits and two choices of gaps, comparing $29\,520$ values of the complexity with the formula. For rotations, cyclic windows agree with direct intercept computations in $6\,108$ tests. The checks also compare words within $1\,585$ Farey intervals and through all $1\,728$ five-stage streams with $k_s\le\min(6,2s+2)$.
 
 \section*{Acknowledgment}
-Zirun Nie proposed the model-theoretic direction and asked that the earlier results be revisited with the sharp bounds in view. Astra, the OpenAI Codex assistant, developed the proofs and constructions, checked the literature, wrote the paper and prepared and ran the formal and finite checks. In this revision Astra found the circulation accounting for the strict loss of dimension, used rotation languages to attain the upper slope and arranged the tree splits to keep all word counts fixed.
+I proposed the model-theoretic direction and asked that the earlier results be revisited with the sharp bounds in view. Astra, an AI assistant from OpenAI, developed the proofs and constructions, checked the literature, wrote the paper and prepared and ran the formal and finite checks. In this revision Astra found the circulation accounting for the strict loss of dimension, used rotation languages to attain the upper slope and arranged the tree splits to keep all word counts fixed.
 
 \begin{thebibliography}{9}
 \bibitem{andrews} U. Andrews, \href{https://conferences.leeds.ac.uk/lc2016/wp-content/uploads/sites/4/2017/01/s-Andrews-2.pdf}{Computable Model Theory, Part 2}, Logic Colloquium, Leeds, 2016, slide 27.

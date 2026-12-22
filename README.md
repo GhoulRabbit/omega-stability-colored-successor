@@ -69,7 +69,7 @@ python -B checks/rotations.py
 
 Zirun Nie proposed the model-theoretic direction and requested sharper results. Astra, the OpenAI Codex assistant, developed the proofs, checked the literature, wrote the paper and prepared and ran the formal and finite checks. This is a preprint.
 
-PDF SHA-256 `31d456de896869d9773b30268b44b1ea775f4cd563338a93fa613a8b6920c712`
+PDF SHA-256 `b9113eded7813ec9b0d4ecfdbd35db939aeb5441480f8014921379606e6fd9bc`
 
 ## Citation and versions
 
